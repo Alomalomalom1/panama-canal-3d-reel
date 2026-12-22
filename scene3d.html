@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Panama Canal 3D Lock Explainer</title>
+  <style>
+    @font-face {
+      font-family: 'NotoDeva';
+      src: url('/fonts/NotoSansDevanagari-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'NotoDeva';
+      src: url('/fonts/NotoSansDevanagari-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #07131f;
+      font-family: 'NotoDeva', 'Noto Sans Devanagari', system-ui, sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    .vignette-top {
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 420px;
+      background: linear-gradient(180deg, rgba(5,12,22,0.82) 0%, rgba(5,12,22,0.42) 55%, rgba(5,12,22,0) 100%);
+      pointer-events: none;
+    }
+    .vignette-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 520px;
+      background: linear-gradient(0deg, rgba(5,12,22,0.86) 0%, rgba(5,12,22,0.45) 55%, rgba(5,12,22,0) 100%);
+      pointer-events: none;
+    }
+
+    .progress-track {
+      position: absolute;
+      top: 32px; left: 48px; right: 48px; height: 7px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      border-radius: 99px;
+    }
+
+    .top-hud {
+      position: absolute;
+      top: 72px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(12, 26, 44, 0.88);
+      border: 2px solid rgba(56, 189, 248, 0.72);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+    .top-badge.amber,
+    .top-badge.gold {
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #fde68a;
+    }
+    .top-badge.green {
+      border-color: rgba(52, 211, 153, 0.85);
+      color: #6ee7b7;
+    }
+    .top-badge.red {
+      border-color: rgba(248, 113, 113, 0.85);
+      color: #fca5a5;
+    }
+    .main-banner {
+      width: 100%;
+      padding: 24px 34px;
+      border-radius: 26px;
+      background: rgba(8, 19, 34, 0.86);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.65);
+    }
+    .main-banner .accent { color: #fbbf24; }
+    .main-banner .cyan { color: #38bdf8; }
+
+    /* Engineering Floating Callout Cards */
+    .callout-card {
+      position: absolute;
+      left: 50%;
+      padding: 16px 28px;
+      border-radius: 18px;
+      background: rgba(9, 21, 38, 0.92);
+      border: 2px solid rgba(56, 189, 248, 0.78);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 32px;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, 14px) scale(0.96);
+      pointer-events: none;
+    }
+    .callout-card.visible {
+      opacity: 1;
+      transform: translate(-50%, 0px) scale(1);
+    }
+    .callout-card.danger {
+      border-color: rgba(248, 113, 113, 0.9);
+      color: #fecaca;
+    }
+    .callout-card.success {
+      border-color: rgba(52, 211, 153, 0.9);
+      color: #a7f3d0;
+    }
+    .callout-card.gold {
+      border-color: rgba(251, 191, 36, 0.9);
+      color: #fde68a;
+    }
+
+    /* Gravity Flow Diagram Badge (Scene 3) */
+    .gravity-pill {
+      position: absolute;
+      right: 42px;
+      top: 430px;
+      padding: 14px 24px;
+      border-radius: 20px;
+      background: rgba(6, 28, 48, 0.92);
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #bae6fd;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gravity-pill.visible { opacity: 1; }
+
+    /* Left Vertical Elevation Meter */
+    .elev-meter {
+      position: absolute;
+      left: 36px;
+      top: 440px;
+      width: 112px;
+      padding: 16px 12px;
+      border-radius: 22px;
+      background: rgba(8, 18, 32, 0.86);
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .elev-meter.visible { opacity: 1; }
+    .elev-label {
+      font-size: 19px;
+      font-weight: 700;
+      color: #93c5fd;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .elev-bar-bg {
+      width: 24px;
+      height: 250px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .elev-bar-fill {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0%;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      border-radius: 10px;
+    }
+    .elev-val {
+      font-size: 29px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    /* Three-Step Ladder Checklist Pill (Scene 4) */
+    .steps-ladder {
+      position: absolute;
+      right: 40px;
+      top: 430px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .steps-ladder.visible { opacity: 1; }
+    .ladder-tier {
+      padding: 13px 22px;
+      border-radius: 16px;
+      background: rgba(8, 18, 32, 0.88);
+      border: 2px solid rgba(255,255,255,0.22);
+      font-size: 26px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ladder-tier.active {
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.22);
+      color: #fef3c7;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Center CTA Card (Scene 6) */
+    .cta-panel {
+      position: absolute;
+      left: 58px;
+      right: 58px;
+      top: 965px;
+      padding: 36px 36px;
+      border-radius: 34px;
+      background: rgba(8, 19, 36, 0.9);
+      border: 3px solid rgba(251, 191, 36, 0.88);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.68);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+    }
+    .cta-panel.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .cta-heading {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .cta-heading span { color: #fbbf24; }
+    .cta-buttons {
+      display: flex;
+      gap: 22px;
+      width: 100%;
+      justify-content: center;
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 32px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .cta-pill.pulse {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #fde68a;
+      color: #08121f;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.55);
+    }
+
+    /* Dynamic Karaoke Hindi Subtitles (Safe Zone above Reels bottom UI) */
+    .subtitle-wrap {
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      bottom: 270px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .subtitle-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 14px;
+      padding: 18px 32px;
+      border-radius: 26px;
+      background: rgba(6, 14, 26, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.62);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.42;
+      text-align: center;
+      max-width: 970px;
+    }
+    .sub-word { color: #cbd5e1; }
+    .sub-word.spoken { color: #ffffff; }
+    .sub-word.active {
+      color: #fbbf24;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.6);
+      transform: scale(1.06);
+      display: inline-block;
+    }
+
+    .scene-tag {
+      position: absolute;
+      bottom: 208px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 23px;
+      font-weight: 700;
+      color: rgba(186, 230, 253, 0.8);
+      letter-spacing: 1.3px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+  <div class="vignette-top"></div>
+  <div class="vignette-bottom"></div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <div class="top-hud">
+    <div class="top-badge" id="top-badge">50,000 TON CARGO SHIP</div>
+    <div class="main-banner" id="main-banner">बिना क्रेन, जहाज <span class="accent">ऊपर कैसे चढ़ेगा?</span></div>
+  </div>
+
+  <!-- Left Elevation Meter -->
+  <div class="elev-meter" id="elev-meter">
+    <div class="elev-label">WATER<br/>LEVEL</div>
+    <div class="elev-bar-bg">
+      <div class="elev-bar-fill" id="elev-fill"></div>
+    </div>
+    <div class="elev-val" id="elev-val">0 FT</div>
+  </div>
+
+  <!-- Gravity Flow Label Pill (Scene 3) -->
+  <div class="gravity-pill" id="gravity-pill">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+      <path d="M12 3v14m0 0l-5-5m5 5l5-5M4 21h16" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>GRAVITY FLOW</span>
+  </div>
+
+  <!-- Floating Callout Card -->
+  <div class="callout-card" id="callout-card" style="top: 1020px;">
+    <span id="callout-icon"></span>
+    <span id="callout-text"></span>
+  </div>
+
+  <!-- 3-Step Ladder Checklist (Scene 4) -->
+  <div class="steps-ladder" id="steps-ladder">
+    <div class="ladder-tier" id="tier-1">STEP 1 • 28 FT</div>
+    <div class="ladder-tier" id="tier-2">STEP 2 • 57 FT</div>
+    <div class="ladder-tier" id="tier-3">STEP 3 • 85 FT</div>
+  </div>
+
+  <!-- Scene 6 CTA Card -->
+  <div class="cta-panel" id="cta-panel">
+    <div class="cta-heading">
+      अगला वीडियो<br /><span>किस मशीन पर?</span>
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" style="vertical-align: middle; margin-left: 8px;">
+        <circle cx="12" cy="12" r="11" fill="#fbbf24"/>
+        <path d="M12 6v10m0 0l-4.5-4.5M12 16l4.5-4.5" stroke="#08121f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="cta-buttons">
+      <div class="cta-pill" id="cta-like">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2 21h4V9H2v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L15.17 1 7.59 8.59C7.22 8.95 7 9.45 7 10v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-3z"/>
+        </svg>
+        <span>लाइक करें</span>
+      </div>
+      <div class="cta-pill" id="cta-comment">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+        <span>कमेंट करें</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtitles -->
+  <div class="subtitle-wrap">
+    <div class="subtitle-box" id="subtitle-box"></div>
+  </div>
+  <div class="scene-tag" id="scene-tag">PANAMA CANAL • 3D ENGINEERING</div>
+
+  <script type="module">
+    import * as THREE from '/node_modules/three/build/three.module.js';
+
+    const timelineResp = await fetch('/timeline.json');
+    const TIMELINE = await timelineResp.json();
+
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+    const smoothstep = (a, b, x) => {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const lerpVec = (v1, v2, t) => new THREE.Vector3(
+      lerp(v1[0], v2[0], t),
+      lerp(v1[1], v2[1], t),
+      lerp(v1[2], v2[2], t)
+    );
+
+    const canvas = document.getElementById('gl-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+    renderer.setSize(720, 1280, false);
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d2844);
+    scene.fog = new THREE.FogExp2(0x163a59, 0.0016);
+
+    const camera = new THREE.PerspectiveCamera(44, 1080 / 1920, 0.5, 950);
+
+    // Procedural Textures
+    function makeConcreteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#9aa5ae';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 3200; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        const g = 125 + Math.floor(Math.random() * 55);
+        ctx.fillStyle = `rgba(${g},${g+4},${g+8},0.28)`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      ctx.strokeStyle = 'rgba(40,52,64,0.18)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < 256; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+      }
+      for (let x = 0; x < 256; x += 64) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 2);
+      return tex;
+    }
+
+    function makeHazardTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, 0, 128, 128);
+      ctx.fillStyle = '#18181b';
+      for (let i = -128; i < 256; i += 32) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0); ctx.lineTo(i + 16, 0);
+        ctx.lineTo(i + 144, 128); ctx.lineTo(i + 128, 128);
+        ctx.closePath(); ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 1);
+      return tex;
+    }
+
+    function makeWaterNormalTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0891b2';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 220; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        const w = 16 + Math.random() * 38;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(186,230,253,0.28)' : 'rgba(8,51,68,0.25)';
+        ctx.fillRect(x, y, w, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(6, 3);
+      return tex;
+    }
+
+    const concreteTex = makeConcreteTexture();
+    const hazardTex = makeHazardTexture();
+    const waterTex = makeWaterNormalTexture();
+
+    // Sky Dome
+    const skyGeo = new THREE.SphereGeometry(560, 32, 24);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x0b2545) },
+        horizonColor: { value: new THREE.Color(0x3a7ca5) },
+        glowColor: { value: new THREE.Color(0xfbbf24) },
+      },
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 horizonColor;
+        uniform vec3 glowColor;
+        varying vec3 vWorldPos;
+        void main() {
+          float h = normalize(vWorldPos).y;
+          vec3 col = mix(horizonColor, topColor, smoothstep(0.0, 0.55, max(h, 0.0)));
+          float sunGlow = pow(max(dot(normalize(vWorldPos), normalize(vec3(0.55, 0.25, -0.78))), 0.0), 8.0);
+          col = mix(col, glowColor, sunGlow * 0.45);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+    // Lighting — Bright sunlight + clear front (+Z) fill so hull & cutaway valves read crisply!
+    const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 1.05);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.0);
+    sunLight.position.set(85, 140, 110);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(1024, 1024);
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 450;
+    sunLight.shadow.camera.left = -170;
+    sunLight.shadow.camera.right = 210;
+    sunLight.shadow.camera.top = 140;
+    sunLight.shadow.camera.bottom = -140;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    const frontFillLight = new THREE.DirectionalLight(0x7dd3fc, 0.95);
+    frontFillLight.position.set(-40, 40, 120);
+    scene.add(frontFillLight);
+
+    // Materials
+    const matConcrete = new THREE.MeshStandardMaterial({
+      map: concreteTex, color: 0xb8c2ca, roughness: 0.75, metalness: 0.08
+    });
+    const matConcreteDark = new THREE.MeshStandardMaterial({
+      map: concreteTex, color: 0x64748b, roughness: 0.85, metalness: 0.1
+    });
+    const matCutawayFace = new THREE.MeshStandardMaterial({
+      color: 0x334155, roughness: 0.65, metalness: 0.15
+    });
+    const matHazard = new THREE.MeshStandardMaterial({
+      map: hazardTex, roughness: 0.5, metalness: 0.2
+    });
+    const matGateSteel = new THREE.MeshStandardMaterial({
+      color: 0x3b495c, roughness: 0.42, metalness: 0.72
+    });
+    const matGateRib = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8, roughness: 0.38, metalness: 0.75
+    });
+    const matWaterSurface = new THREE.MeshStandardMaterial({
+      map: waterTex, color: 0x0ea5e9, roughness: 0.16, metalness: 0.22, transparent: true, opacity: 0.86
+    });
+    const matWaterGlass = new THREE.MeshStandardMaterial({
+      color: 0x0284c7, roughness: 0.14, metalness: 0.15, transparent: true, opacity: 0.54
+    });
+
+    // Exact height function shared between terrain mesh and trees (no floating trees!)
+    function getTerrainHeight(wx, wz) {
+      const distFromCanal = Math.max(0, Math.abs(wz) - 34);
+      if (distFromCanal <= 0) return -15.0;
+      let h = -2.0;
+      if (wx > 110) h = 21.0;
+      else if (wx > 24) h = lerp(-2.0, 21.0, (wx - 24) / 86);
+      const hillWave =
+        Math.sin(wx * 0.025 + 1.2) * Math.cos(wz * 0.03) * 16.0 +
+        Math.sin(wx * 0.06 - wz * 0.04) * 6.0 +
+        Math.min(34.0, distFromCanal * 0.26);
+      return h + Math.max(0, hillWave);
+    }
+
+    const terrainGroup = new THREE.Group();
+    const groundGeo = new THREE.PlaneGeometry(760, 520, 64, 48);
+    groundGeo.rotateX(-Math.PI / 2);
+    const posAttr = groundGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      const lx = posAttr.getX(i);
+      const lz = posAttr.getZ(i);
+      const wx = lx + 80; // terrain mesh shifted +80 in world X
+      posAttr.setY(i, getTerrainHeight(wx, lz));
+    }
+    groundGeo.computeVertexNormals();
+    const matTerrain = new THREE.MeshStandardMaterial({
+      color: 0x2d6a4f, roughness: 0.92, metalness: 0.02, flatShading: true
+    });
+    const terrainMesh = new THREE.Mesh(groundGeo, matTerrain);
+    terrainMesh.position.set(80, 0, 0);
+    terrainMesh.receiveShadow = true;
+    terrainGroup.add(terrainMesh);
+
+    // Plant multi-tier tropical trees directly on getTerrainHeight(wx, wz)
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+    const foliageMat1 = new THREE.MeshStandardMaterial({ color: 0x1b4332, roughness: 0.85, flatShading: true });
+    const foliageMat2 = new THREE.MeshStandardMaterial({ color: 0x40916c, roughness: 0.85, flatShading: true });
+    const trunkGeo = new THREE.CylinderGeometry(0.45, 0.7, 3.5, 6);
+    const cone1Geo = new THREE.ConeGeometry(3.4, 7.0, 7);
+    const cone2Geo = new THREE.ConeGeometry(2.4, 5.5, 7);
+
+    for (let i = 0; i < 120; i++) {
+      const tx = -95 + ((i * 41) % 390);
+      const side = (i % 2 === 0) ? -1 : 1;
+      const tz = side * (42 + ((i * 23) % 90));
+      // Keep camera foreground side (z > 0, x in [-70, +135]) completely clear of obstructive trees!
+      if (side === 1 && tx > -75 && tx < 145) continue;
+      const groundY = getTerrainHeight(tx, tz);
+      if (groundY < 0) continue;
+
+      const tree = new THREE.Group();
+      const sc = 0.8 + ((i * 13) % 8) * 0.1;
+      const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+      trunk.position.y = 1.6;
+      const c1 = new THREE.Mesh(cone1Geo, i % 3 === 0 ? foliageMat2 : foliageMat1);
+      c1.position.y = 5.4;
+      c1.castShadow = true;
+      const c2 = new THREE.Mesh(cone2Geo, i % 2 === 0 ? foliageMat2 : foliageMat1);
+      c2.position.y = 8.4;
+      c2.castShadow = true;
+      tree.add(trunk, c1, c2);
+      tree.scale.setScalar(sc);
+      tree.position.set(tx, groundY - 0.5, tz);
+      terrainGroup.add(tree);
+    }
+    scene.add(terrainGroup);
+
+    // =========================================================================
+    // LOCK CANAL STRUCTURE (CUTAWAY FRONT WALLS SO WATER & SHIP ARE NEVER BLOCKED!)
+    // =========================================================================
+    const canalGroup = new THREE.Group();
+
+    function addBox(parent, w, h, d, x, y, z, mat, castShadow = true) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = castShadow;
+      m.receiveShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    // Lower Sea Channel (-160 to -24)
+    addBox(canalGroup, 140, 2, 24, -94, -11, 0, matConcreteDark);
+    addBox(canalGroup, 140, 18, 4, -94, -1, -11, matConcrete);
+    addBox(canalGroup, 140, 7, 4, -94, -6.5, 11, matConcrete); // Low front bank so full hull is visible!
+
+    // Lock Chamber 1 (-24 to +24): Floor & Back Wall
+    addBox(canalGroup, 48, 2, 24, 0, -11, 0, matConcreteDark);
+    addBox(canalGroup, 48, 24, 5, 0, 1, -11.5, matConcrete);
+    addBox(canalGroup, 48, 0.45, 0.9, 0, 13.2, -9.4, matHazard);
+
+    // Front Cutaway Concrete Wall of Chamber 1 (low piers + crisp cross-section frame!)
+    addBox(canalGroup, 4, 15, 3.0, -24, -2.5, 10.6, matConcrete); // Slim rear gate hinge pier (doesn't block ship!)
+    addBox(canalGroup, 5, 25, 3.0, 24, 1.5, 10.6, matConcrete);  // Front gate hinge pier
+    addBox(canalGroup, 54, 3.2, 3.2, 2, -10.4, 10.6, matCutawayFace); // Bottom foundation below culvert
+
+    // Parallel Second Canal Lane (z = -14 to -32)
+    addBox(canalGroup, 260, 2, 18, 40, -10, -23, matConcreteDark);
+    addBox(canalGroup, 260, 24, 4, 40, 1, -34, matConcrete);
+    addBox(canalGroup, 80, 10, 18, -50, -5, -23, matWaterSurface, false);
+    addBox(canalGroup, 48, 18, 18, 0, -1, -23, matWaterSurface, false);
+    addBox(canalGroup, 48, 26, 18, 48, 3, -23, matWaterSurface, false);
+    addBox(canalGroup, 48, 34, 18, 96, 7, -23, matWaterSurface, false);
+
+    // Lock Chamber 2 (+24 to +72): Front wall cut cleanly to glass-cutaway height (y=-2..16.5) so ship & water show!
+    addBox(canalGroup, 48, 10, 24, 48, -6, 0, matConcreteDark);
+    addBox(canalGroup, 48, 30, 5, 48, 6, -11.5, matConcrete);
+    addBox(canalGroup, 48, 10, 3.0, 48, -5, 10.6, matConcrete); // Front stepped concrete sill (y=0 max, water glass above!)
+    addBox(canalGroup, 48, 0.45, 0.9, 48, 21.2, -9.4, matHazard);
+
+    // Lock Chamber 3 (+72 to +120)
+    addBox(canalGroup, 48, 18, 24, 96, -2, 0, matConcreteDark);
+    addBox(canalGroup, 48, 38, 5, 96, 10, -11.5, matConcrete);
+    addBox(canalGroup, 48, 18, 3.0, 96, -1, 10.6, matConcrete); // Front stepped sill (y=8 max, water glass above!)
+    addBox(canalGroup, 48, 0.45, 0.9, 96, 29.2, -9.4, matHazard);
+
+    // Upper Gatun Lake Approach (+120 to +380)
+    addBox(canalGroup, 260, 22, 30, 250, 2, 0, matConcreteDark);
+    addBox(canalGroup, 260, 38, 5, 250, 10, -13, matConcrete);
+    addBox(canalGroup, 260, 25, 4, 250, 4, 13, matConcrete); // Front bank low enough to view ship clearly
+
+    // Bollards, Lamps & Towing Mules on Back Wall
+    const bollardGeo = new THREE.CylinderGeometry(0.45, 0.55, 1.3, 10);
+    const lampMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfbbf24, emissiveIntensity: 1.4 });
+    for (let bx = -20; bx <= 116; bx += 14) {
+      let wy = 13.5;
+      if (bx > 24) wy = 21.5;
+      if (bx > 72) wy = 29.5;
+      const b = new THREE.Mesh(bollardGeo, matGateSteel);
+      b.position.set(bx, wy, -9.6);
+      canalGroup.add(b);
+      if (bx % 28 === -20 || bx === 48 || bx === 104) {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 4.5, 8), matGateRib);
+        pole.position.set(bx, wy + 2.2, -12.5);
+        canalGroup.add(pole);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 10), lampMat);
+        bulb.position.set(bx, wy + 4.5, -12.5);
+        canalGroup.add(bulb);
+      }
+    }
+
+    const muleMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.55 });
+    const mule1 = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.7, 1.9), muleMat);
+    mule1.position.set(-14, 14.1, -10.8);
+    canalGroup.add(mule1);
+    const mule2 = mule1.clone();
+    mule2.position.set(14, 14.1, -10.8);
+    canalGroup.add(mule2);
+
+    scene.add(canalGroup);
+
+    // =========================================================================
+    // UNDERGROUND GRAVITY CULVERT & TWIN ROTATING VALVES (HIGH VISIBILITY CUTAWAY)
+    // =========================================================================
+    const culvertGroup = new THREE.Group();
+    const pipeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.65 });
+    const pipeInnerMat = new THREE.MeshStandardMaterial({
+      color: 0x0369a1, roughness: 0.25, emissive: 0x0284c7, emissiveIntensity: 0.55
+    });
+    const culvertWallRim = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.5, metalness: 0.4 });
+
+    // Intake vertical drop shaft from Chamber 2 (x=+28, y=+6 down to y=-5.2)
+    addBox(culvertGroup, 4.4, 12.0, 2.2, 28, 0.4, 10.6, pipeInnerMat, false);
+    // Horizontal main culvert (y=-5.2, x=-16 to +28) — cleanly framed above foundation!
+    addBox(culvertGroup, 46, 2.6, 2.4, 6, -5.2, 10.6, pipeInnerMat, false);
+    addBox(culvertGroup, 46, 0.4, 2.8, 6, -3.7, 10.6, culvertWallRim, false);
+    addBox(culvertGroup, 46, 0.4, 2.8, 6, -6.7, 10.6, culvertWallRim, false);
+
+    // 3 Vertical riser spouts feeding UP into Chamber 1!
+    for (const rx of [-12, 0, 12]) {
+      addBox(culvertGroup, 2.4, 3.8, 2.4, rx, -2.5, 10.6, pipeInnerMat, false);
+    }
+
+    function createValveAssembly(vx, vy, vz) {
+      const vg = new THREE.Group();
+      vg.position.set(vx, vy, vz);
+      const housing = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.35, 1.4, 22), pipeMat);
+      housing.rotation.x = Math.PI / 2;
+      vg.add(housing);
+
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.28, 10, 24), matGateRib);
+      rim.position.z = 0.72;
+      vg.add(rim);
+
+      const discGroup = new THREE.Group();
+      const disc = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.6, 1.15), new THREE.MeshStandardMaterial({
+        color: 0xfbbf24, roughness: 0.28, metalness: 0.7, emissive: 0xd97706, emissiveIntensity: 0.45
+      }));
+      discGroup.add(disc);
+      const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.2, 10, 20), new THREE.MeshStandardMaterial({
+        color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.85
+      }));
+      wheel.position.z = 0.95;
+      discGroup.add(wheel);
+      vg.add(discGroup);
+      vg.userData.discGroup = discGroup;
+      vg.userData.wheelMat = wheel.material;
+      return vg;
+    }
+    const valve1 = createValveAssembly(19, -5.2, 11.4);
+    const valve2 = createValveAssembly(6, -5.2, 11.4);
+    culvertGroup.add(valve1, valve2);
+    scene.add(culvertGroup);
+
+    // =========================================================================
+    // ANIMATED MITER LOCK GATES
+    // =========================================================================
+    function createMiterGate(gx, floorY, topY) {
+      const h = topY - floorY;
+      const midY = floorY + h / 2;
+      const gateGroup = new THREE.Group();
+      gateGroup.position.set(gx, 0, 0);
+
+      const leafLen = 9.8;
+      function makeLeaf(side) {
+        const pivot = new THREE.Group();
+        pivot.position.set(0, midY, side * 9.0);
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.2, h, leafLen), matGateSteel);
+        mesh.position.set(0, 0, -side * (leafLen / 2));
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        pivot.add(mesh);
+        for (let ry = -h / 2 + 2; ry < h / 2; ry += 4) {
+          const rib = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.55, leafLen), matGateRib);
+          rib.position.set(0, ry, -side * (leafLen / 2));
+          pivot.add(rib);
+        }
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.45, leafLen), matHazard);
+        cap.position.set(0, h / 2 + 0.2, -side * (leafLen / 2));
+        pivot.add(cap);
+        return pivot;
+      }
+      const leftLeaf = makeLeaf(-1);
+      const rightLeaf = makeLeaf(1);
+      gateGroup.add(leftLeaf, rightLeaf);
+
+      gateGroup.userData.setOpen = (openAmount) => {
+        leftLeaf.rotation.y = lerp(-0.24, 1.38, openAmount);
+        rightLeaf.rotation.y = lerp(0.24, -1.38, openAmount);
+      };
+      gateGroup.userData.setOpen(0);
+      scene.add(gateGroup);
+      return gateGroup;
+    }
+
+    const gate1 = createMiterGate(-24, -10, 13.0);
+    const gate2 = createMiterGate(24, -10, 21.0);
+    const gate3 = createMiterGate(72, -2, 29.0);
+    const gate4 = createMiterGate(120, 6, 30.0);
+
+    // =========================================================================
+    // WATER VOLUMES
+    // =========================================================================
+    const waterLower = new THREE.Mesh(new THREE.BoxGeometry(136, 10, 18), matWaterGlass);
+    waterLower.position.set(-92, -5, 0);
+    scene.add(waterLower);
+    const waterLowerSurf = new THREE.Mesh(new THREE.PlaneGeometry(136, 18), matWaterSurface);
+    waterLowerSurf.rotation.x = -Math.PI / 2;
+    waterLowerSurf.position.set(-92, 0.02, 0);
+    scene.add(waterLowerSurf);
+
+    const chamber1WaterBody = new THREE.Mesh(new THREE.BoxGeometry(48, 1, 18), matWaterGlass);
+    scene.add(chamber1WaterBody);
+    const chamber1WaterSurf = new THREE.Mesh(new THREE.PlaneGeometry(48, 18), matWaterSurface);
+    chamber1WaterSurf.rotation.x = -Math.PI / 2;
+    chamber1WaterSurf.receiveShadow = true;
+    scene.add(chamber1WaterSurf);
+
+    const waterlineStrip = new THREE.Mesh(
+      new THREE.BoxGeometry(48, 0.42, 0.42),
+      new THREE.MeshStandardMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 1.1 })
+    );
+    scene.add(waterlineStrip);
+
+    function setChamber1WaterLevel(topY) {
+      const floorY = -10.0;
+      const h = Math.max(0.5, topY - floorY);
+      chamber1WaterBody.scale.y = h;
+      chamber1WaterBody.position.set(0, floorY + h / 2, 0);
+      chamber1WaterSurf.position.set(0, topY + 0.02, 0);
+      waterlineStrip.position.set(0, topY, 9.05);
+    }
+
+    const chamber2WaterBody = new THREE.Mesh(new THREE.BoxGeometry(48, 1, 18), matWaterGlass);
+    scene.add(chamber2WaterBody);
+    const chamber2WaterSurf = new THREE.Mesh(new THREE.PlaneGeometry(48, 18), matWaterSurface);
+    chamber2WaterSurf.rotation.x = -Math.PI / 2;
+    scene.add(chamber2WaterSurf);
+    function setChamber2WaterLevel(topY) {
+      const floorY = -2.0;
+      const h = Math.max(0.5, topY - floorY);
+      chamber2WaterBody.scale.y = h;
+      chamber2WaterBody.position.set(48, floorY + h / 2, 0);
+      chamber2WaterSurf.position.set(48, topY + 0.02, 0);
+    }
+
+    const chamber3WaterBody = new THREE.Mesh(new THREE.BoxGeometry(48, 1, 18), matWaterGlass);
+    scene.add(chamber3WaterBody);
+    const chamber3WaterSurf = new THREE.Mesh(new THREE.PlaneGeometry(48, 18), matWaterSurface);
+    chamber3WaterSurf.rotation.x = -Math.PI / 2;
+    scene.add(chamber3WaterSurf);
+    function setChamber3WaterLevel(topY) {
+      const floorY = 6.0;
+      const h = Math.max(0.5, topY - floorY);
+      chamber3WaterBody.scale.y = h;
+      chamber3WaterBody.position.set(96, floorY + h / 2, 0);
+      chamber3WaterSurf.position.set(96, topY + 0.02, 0);
+    }
+
+    const lakeWaterBody = new THREE.Mesh(new THREE.BoxGeometry(280, 12, 26), matWaterGlass);
+    lakeWaterBody.position.set(260, 18, 0);
+    scene.add(lakeWaterBody);
+    const lakeWaterSurf = new THREE.Mesh(new THREE.PlaneGeometry(340, 180), matWaterSurface);
+    lakeWaterSurf.rotation.x = -Math.PI / 2;
+    lakeWaterSurf.position.set(290, 24.02, 0);
+    scene.add(lakeWaterSurf);
+
+    // =========================================================================
+    // GRAVITY FLOW WATER PARTICLES
+    // =========================================================================
+    const particleCount = 260;
+    const particleGeo = new THREE.SphereGeometry(0.45, 8, 8);
+    const particleMat = new THREE.MeshStandardMaterial({
+      color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 1.5, roughness: 0.1
+    });
+    const flowParticles = new THREE.InstancedMesh(particleGeo, particleMat, particleCount);
+    flowParticles.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(flowParticles);
+
+    const pSeeds = Array.from({ length: particleCount }, (_, i) => ({
+      phase: (i / particleCount),
+      jitterZ: ((i * 17) % 10 - 5) * 0.12,
+      jitterX: ((i * 31) % 10 - 5) * 0.16,
+      riserIdx: i % 3,
+    }));
+
+    const dummy = new THREE.Object3D();
+    function updateGravityFlowParticles(t, intensity, waterTopY) {
+      flowParticles.visible = intensity > 0.02;
+      if (!flowParticles.visible) return;
+      const risers = [-12, 0, 12];
+      for (let i = 0; i < particleCount; i++) {
+        const s = pSeeds[i];
+        const p = (s.phase + t * 0.65) % 1.0;
+        let x, y, z;
+        const targetRiserX = risers[s.riserIdx];
+        if (p < 0.28) {
+          const u = p / 0.28;
+          x = 28 + s.jitterX;
+          y = lerp(6.5, -5.2, u);
+          z = 10.9 + s.jitterZ;
+        } else if (p < 0.68) {
+          const u = (p - 0.28) / 0.40;
+          x = lerp(28, targetRiserX, u);
+          y = -5.2 + Math.sin(u * 24 + i) * 0.35;
+          z = 11.0 + s.jitterZ;
+        } else {
+          const u = (p - 0.68) / 0.32;
+          x = targetRiserX + Math.sin(u * 8 + i) * 1.8 * u + s.jitterX * 2;
+          y = lerp(-3.8, Math.min(waterTopY - 0.2, -0.5 + u * (waterTopY + 4.5)), u);
+          z = lerp(9.4, 2.0 + s.jitterZ * 4, u);
+        }
+        dummy.position.set(x, y, z);
+        const sc = intensity * (0.6 + 0.5 * Math.sin(p * Math.PI));
+        dummy.scale.setScalar(sc);
+        dummy.updateMatrix();
+        flowParticles.setMatrixAt(i, dummy.matrix);
+      }
+      flowParticles.instanceMatrix.needsUpdate = true;
+    }
+
+    // =========================================================================
+    // HERO ASSET: 50,000-TON CONTAINER SHIP
+    // =========================================================================
+    function createContainerShip(scale = 1.0) {
+      const ship = new THREE.Group();
+
+      const matRedHull = new THREE.MeshStandardMaterial({ color: 0xd9381e, roughness: 0.48, metalness: 0.18 });
+      const matUpperHull = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.42, metalness: 0.28 });
+      const matDeck = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 });
+      const matWhiteCabin = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
+      const matWindow = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.6, roughness: 0.15 });
+
+      const lowerHull = new THREE.Mesh(new THREE.BoxGeometry(25, 3.0, 9.6), matRedHull);
+      lowerHull.position.set(-2, -1.5, 0);
+      lowerHull.castShadow = true;
+      ship.add(lowerHull);
+
+      const upperHull = new THREE.Mesh(new THREE.BoxGeometry(25.5, 2.8, 9.8), matUpperHull);
+      upperHull.position.set(-2, 1.4, 0);
+      upperHull.castShadow = true;
+      ship.add(upperHull);
+
+      const bowShape = new THREE.Shape();
+      bowShape.moveTo(0, -4.8);
+      bowShape.lineTo(6.2, -0.4);
+      bowShape.lineTo(6.2, 0.4);
+      bowShape.lineTo(0, 4.8);
+      bowShape.closePath();
+
+      const bowLowerGeo = new THREE.ExtrudeGeometry(bowShape, { depth: 3.0, bevelEnabled: false });
+      bowLowerGeo.rotateX(-Math.PI / 2);
+      const bowLower = new THREE.Mesh(bowLowerGeo, matRedHull);
+      bowLower.position.set(10.5, -3.0, 0);
+      ship.add(bowLower);
+
+      const bowUpperGeo = new THREE.ExtrudeGeometry(bowShape, { depth: 2.8, bevelEnabled: false });
+      bowUpperGeo.rotateX(-Math.PI / 2);
+      const bowUpper = new THREE.Mesh(bowUpperGeo, matUpperHull);
+      bowUpper.position.set(10.5, 0.0, 0);
+      bowUpper.castShadow = true;
+      ship.add(bowUpper);
+
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(1.4, 14, 12), matRedHull);
+      bulb.scale.set(1.8, 0.85, 0.9);
+      bulb.position.set(16.0, -2.0, 0);
+      ship.add(bulb);
+
+      const stripe = new THREE.Mesh(new THREE.BoxGeometry(25.8, 0.38, 9.95), matWhiteCabin);
+      stripe.position.set(-2, 0.1, 0);
+      ship.add(stripe);
+
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(25.2, 0.3, 9.5), matDeck);
+      deck.position.set(-2, 2.9, 0);
+      ship.add(deck);
+
+      const bridgeBase = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.6, 8.2), matWhiteCabin);
+      bridgeBase.position.set(-10.5, 5.3, 0);
+      bridgeBase.castShadow = true;
+      ship.add(bridgeBase);
+
+      const bridgeWings = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 10.6), matWhiteCabin);
+      bridgeWings.position.set(-10.2, 7.6, 0);
+      bridgeWings.castShadow = true;
+      ship.add(bridgeWings);
+
+      const winStrip = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.65, 10.7), matWindow);
+      winStrip.position.set(-10.2, 7.65, 0);
+      ship.add(winStrip);
+
+      const funnel = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.5, 1.8), matRedHull);
+      funnel.position.set(-12.8, 7.2, 0);
+      ship.add(funnel);
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 3.0, 8), matGateRib);
+      mast.position.set(-10.2, 9.6, 0);
+      ship.add(mast);
+
+      const cPalette = [0xf97316, 0x0284c7, 0x10b981, 0xf59e0b, 0x64748b, 0xef4444, 0x14b8a6];
+      const cMats = cPalette.map(col => new THREE.MeshStandardMaterial({ color: col, roughness: 0.45, metalness: 0.22 }));
+      const cGeo = new THREE.BoxGeometry(3.4, 1.45, 2.05);
+      let ci = 0;
+      for (let cx = -5.5; cx <= 8.5; cx += 3.7) {
+        for (let cz = -3.2; cz <= 3.2; cz += 2.15) {
+          const tiers = (cx > 5.0 && Math.abs(cz) > 2.5) ? 2 : 3;
+          for (let cy = 0; cy < tiers; cy++) {
+            const box = new THREE.Mesh(cGeo, cMats[(ci++) % cMats.length]);
+            box.position.set(cx, 3.78 + cy * 1.5, cz);
+            box.castShadow = true;
+            box.receiveShadow = true;
+            ship.add(box);
+          }
+        }
+      }
+
+      ship.scale.setScalar(scale);
+      return ship;
+    }
+
+    const heroShip = createContainerShip(1.0);
+    scene.add(heroShip);
+
+    const bgShip = createContainerShip(0.88);
+    bgShip.position.set(48, 16, -23);
+    scene.add(bgShip);
+
+    // =========================================================================
+    // 3D VISUAL INDICATORS
+    // =========================================================================
+    // Sleek glowing upward climb arrow cleanly assembled via local pivot
+    const climbGroup = new THREE.Group();
+    const arrowPivot = new THREE.Group();
+    arrowPivot.position.set(-22, 6.5, 0);
+    arrowPivot.rotation.z = 0.62; // pointing upward-right (+X, +Y) toward upper canal!
+    const arrowMat = new THREE.MeshStandardMaterial({ color: 0xf87171, emissive: 0xef4444, emissiveIntensity: 1.2 });
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 14, 12), arrowMat);
+    shaft.rotation.z = -Math.PI / 2;
+    shaft.position.set(7, 0, 0);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.4, 12), arrowMat);
+    tip.rotation.z = -Math.PI / 2;
+    tip.position.set(15.2, 0, 0);
+    arrowPivot.add(shaft, tip);
+    climbGroup.add(arrowPivot);
+    scene.add(climbGroup);
+
+    // Level Equalized Glow Bar across Gate 2
+    const eqBar = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.5, 19),
+      new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 1.6, transparent: true, opacity: 0.9 })
+    );
+    eqBar.position.set(24, 8.15, 0);
+    eqBar.visible = false;
+    scene.add(eqBar);
+
+    function createChamberRing(cx, cy) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(46, 0.65, 18.6),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 1.3, transparent: true, opacity: 0.42 })
+      );
+      m.position.set(cx, cy, 0);
+      m.visible = false;
+      scene.add(m);
+      return m;
+    }
+    const stepGlow1 = createChamberRing(0, 8.2);
+    const stepGlow2 = createChamberRing(48, 16.2);
+    const stepGlow3 = createChamberRing(96, 24.2);
+
+    // =========================================================================
+    // HUD ELEMENTS
+    // =========================================================================
+    const progressFill = document.getElementById('progress-fill');
+    const topBadge = document.getElementById('top-badge');
+    const mainBanner = document.getElementById('main-banner');
+    const elevMeter = document.getElementById('elev-meter');
+    const elevFill = document.getElementById('elev-fill');
+    const elevVal = document.getElementById('elev-val');
+    const gravityPill = document.getElementById('gravity-pill');
+    const calloutCard = document.getElementById('callout-card');
+    const calloutIcon = document.getElementById('callout-icon');
+    const calloutText = document.getElementById('callout-text');
+    const stepsLadder = document.getElementById('steps-ladder');
+    const tier1 = document.getElementById('tier-1');
+    const tier2 = document.getElementById('tier-2');
+    const tier3 = document.getElementById('tier-3');
+    const ctaPanel = document.getElementById('cta-panel');
+    const ctaLike = document.getElementById('cta-like');
+    const ctaComment = document.getElementById('cta-comment');
+    const subtitleBox = document.getElementById('subtitle-box');
+    const sceneTag = document.getElementById('scene-tag');
+
+    const SVG_CROSS = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#ef4444"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+    const SVG_CHECK = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#10b981"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const SVG_WATER = `<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2.5C12 2.5 5.5 10 5.5 14.5a6.5 6.5 0 0013 0C18.5 10 12 2.5 12 2.5z" fill="#38bdf8"/></svg>`;
+
+    const SCENES = {};
+    for (const s of TIMELINE.scenes) SCENES[s.id] = s;
+
+    function updateSubtitles(t) {
+      let activeCap = null;
+      for (const s of TIMELINE.scenes) {
+        for (const c of s.captions) {
+          if (t >= c.start - 0.04 && t <= c.end + 0.05) {
+            activeCap = c;
+            break;
+          }
+        }
+        if (activeCap) break;
+      }
+      if (!activeCap) {
+        subtitleBox.style.opacity = '0';
+        return;
+      }
+      subtitleBox.style.opacity = '1';
+      subtitleBox.innerHTML = activeCap.words.map((w) => {
+        let cls = 'sub-word';
+        if (t >= w.global_start - 0.02 && t <= w.global_end + 0.06) cls += ' active';
+        else if (t > w.global_end + 0.06) cls += ' spoken';
+        return `<span class="${cls}">${w.text}</span>`;
+      }).join(' ');
+    }
+
+    // =========================================================================
+    // MASTER ANIMATION LOOP
+    // =========================================================================
+    window.setVideoTime = function(t) {
+      const totalDur = TIMELINE.total_duration;
+      progressFill.style.width = `${clamp((t / totalDur) * 100, 0, 100).toFixed(2)}%`;
+
+      waterTex.offset.x = (t * 0.14) % 1;
+      waterTex.offset.y = Math.sin(t * 0.8) * 0.03;
+
+      const s1 = SCENES.scene1, s2 = SCENES.scene2, s3 = SCENES.scene3,
+            s4 = SCENES.scene4, s5 = SCENES.scene5, s6 = SCENES.scene6;
+
+      let shipX = -46, shipY = 0, shipZ = 0;
+      let w1 = 0.0, w2 = 8.0, w3 = 16.0;
+      let g1 = 1.0, g2 = 0.0, g3 = 0.0, g4 = 0.0;
+      let valveOpen = 0.0, flowIntensity = 0.0;
+      let camPos = new THREE.Vector3(-74, 22, 34);
+      let camLook = new THREE.Vector3(-12, 6, 0);
+
+      climbGroup.visible = false;
+      eqBar.visible = false;
+      stepGlow1.visible = stepGlow2.visible = stepGlow3.visible = false;
+      elevMeter.classList.remove('visible');
+      gravityPill.classList.remove('visible');
+      calloutCard.classList.remove('visible', 'danger', 'success', 'gold');
+      stepsLadder.classList.remove('visible');
+      ctaPanel.classList.remove('visible');
+      ctaLike.classList.remove('pulse');
+      ctaComment.classList.remove('pulse');
+      topBadge.className = 'top-badge';
+      bgShip.visible = (t >= s4.end - 0.5);
+
+      // SCENE 1: 0.00 -> s1.end (HOOK)
+      if (t < s1.end) {
+        const u = t / s1.duration;
+        shipX = lerp(-54, -40, smoothstep(0, 1, u));
+        shipY = 0.0;
+        g1 = 1.0; g2 = 0.0;
+        climbGroup.visible = true;
+        climbGroup.position.y = Math.sin(t * 4.5) * 0.55;
+
+        // Frame entire 50,000-ton ship in foreground + elevated lock staircase rising behind!
+        camPos = lerpVec([-92, 24, 54], [-68, 28, 52], smoothstep(0, 1, u));
+        camLook = lerpVec([-38, 4, 0], [-18, 8, -2], smoothstep(0, 1, u));
+
+        topBadge.classList.add('amber');
+        topBadge.textContent = '50,000 TON SHIP • NO CRANE';
+        mainBanner.innerHTML = 'बिना क्रेन, जहाज <span class="accent">ऊपर कैसे चढ़ेगा?</span>';
+        sceneTag.textContent = 'THE IMPOSSIBLE CLIMB?';
+      }
+      // SCENE 2: s2.start -> s2.end (PROBLEM + LOCK STAIRCASE + ENTERING + REAR GATE CLOSE)
+      else if (t < s2.end) {
+        const lt = t - s2.start;
+        if (lt < 2.6) {
+          shipX = lerp(-40, -34, smoothstep(0, 2.2, lt));
+          climbGroup.visible = true;
+          calloutCard.classList.add('visible', 'danger');
+          calloutCard.style.top = '1060px';
+          calloutIcon.innerHTML = SVG_CROSS;
+          calloutText.textContent = 'सीधी चढ़ाई असंभव!';
+
+          camPos = lerpVec([-68, 28, 52], [-44, 30, 52], smoothstep(0, 2.6, lt));
+          camLook = lerpVec([-18, 8, -2], [0, 8, -1], smoothstep(0, 2.6, lt));
+          topBadge.classList.add('red');
+          topBadge.textContent = 'PROBLEM • STEEP SLOPE';
+          mainBanner.innerHTML = 'पानी में <span class="accent">सीधी चढ़ाई</span> असंभव!';
+        } else if (lt < 6.8) {
+          shipX = -34;
+          const u = smoothstep(2.6, 6.8, lt);
+          // Pull wide enough to see ALL THREE stepped water chambers!
+          camPos = lerpVec([-44, 30, 52], [4, 92, 168], u);
+          camLook = lerpVec([0, 8, -1], [44, 12, -4], u);
+          topBadge.textContent = 'ENGINEERS SOLUTION';
+          mainBanner.innerHTML = 'पानी की सीढ़ी: <span class="cyan">लॉक सिस्टम</span>';
+          calloutCard.classList.add('visible', 'gold');
+          calloutCard.style.top = '1120px';
+          calloutIcon.innerHTML = SVG_WATER;
+          calloutText.textContent = 'LOCK SYSTEM (3 CHAMBERS)';
+        } else {
+          shipX = lerp(-34, 0.0, smoothstep(6.8, 9.5, lt));
+          g1 = 1.0 - smoothstep(9.6, 11.1, lt);
+          camPos = lerpVec([4, 92, 168], [-44, 30, 44], smoothstep(6.8, 10.6, lt));
+          camLook = lerpVec([44, 12, -4], [-8, 5, 0], smoothstep(6.8, 10.6, lt));
+
+          topBadge.textContent = 'STEP 1 • LOCK CHAMBER';
+          mainBanner.innerHTML = lt < 9.5
+            ? 'जहाज <span class="cyan">लॉक चैंबर</span> में जाता है'
+            : 'पीछे का दरवाज़ा <span class="accent">बंद हो जाता है</span>';
+          if (lt >= 9.6) {
+            calloutCard.classList.add('visible', 'gold');
+            calloutCard.style.top = '1140px';
+            calloutIcon.innerHTML = SVG_CHECK;
+            calloutText.textContent = 'REAR GATE LOCKED';
+          }
+        }
+        sceneTag.textContent = 'LOCK CHAMBER ENTRY';
+      }
+      // SCENE 3: s3.start -> s3.end (VALVES OPEN, GRAVITY FLOW, SHIP RISING!)
+      else if (t < s3.end) {
+        const lt = t - s3.start;
+        shipX = 0.0;
+        g1 = 0.0; g2 = 0.0;
+
+        valveOpen = smoothstep(0.5, 1.8, lt);
+        const fillProgress = smoothstep(2.2, 11.3, lt);
+        w1 = lerp(0.0, 8.0, fillProgress);
+        shipY = w1;
+        flowIntensity = valveOpen * (1.0 - smoothstep(10.8, 11.7, lt));
+
+        camPos = lerpVec([-44, 30, 44], [10, 9.5, 58], smoothstep(0.0, 2.2, lt));
+        camLook = lerpVec([-8, 5, 0], [8, 1.2 + w1 * 0.4, 2], smoothstep(0.0, 2.2, lt));
+        if (lt > 6.5) {
+          camPos = lerpVec([10, 9.5, 58], [8, 16.0, 56], smoothstep(6.5, 11.5, lt));
+        }
+
+        elevMeter.classList.add('visible');
+        const ft = Math.round(fillProgress * 28);
+        elevFill.style.height = `${Math.round(fillProgress * 35)}%`;
+        elevVal.textContent = `${ft} FT`;
+
+        gravityPill.classList.add('visible');
+        topBadge.classList.add('green');
+        topBadge.textContent = 'NO PUMPS • ZERO MOTORS';
+        mainBanner.innerHTML = '<span class="cyan">GRAVITY FLOW</span> से पानी भरता है';
+
+        if (lt >= 0.7 && lt < 4.5) {
+          calloutCard.classList.add('visible', 'success');
+          calloutCard.style.top = '1040px';
+          calloutIcon.innerHTML = SVG_CHECK;
+          calloutText.textContent = 'नीचे के वाल्व खुले (OPEN)';
+        } else if (lt >= 4.5) {
+          calloutCard.classList.add('visible', 'gold');
+          calloutCard.style.top = '1040px';
+          calloutIcon.innerHTML = SVG_WATER;
+          calloutText.textContent = 'सिर्फ ग्रैविटी से लिफ्ट!';
+        }
+        sceneTag.textContent = 'GRAVITY FLOW MECHANISM';
+      }
+      // SCENE 4: s4.start -> s4.end (LEVEL EQUALIZED, FRONT GATE OPENS, 3 STEPS = 85 FT)
+      else if (t < s4.end) {
+        const lt = t - s4.start;
+        g1 = 0.0;
+        w1 = 8.0;
+
+        if (lt < 3.6) {
+          shipX = 0.0;
+          shipY = 8.0;
+          g2 = 0.0;
+          eqBar.visible = true;
+          eqBar.material.opacity = 0.55 + 0.45 * Math.sin(lt * 10);
+
+          camPos = lerpVec([8, 16.0, 56], [24, 30, 52], smoothstep(0, 3.4, lt));
+          camLook = lerpVec([8, 4.4, 2], [22, 10, 0], smoothstep(0, 3.4, lt));
+
+          elevMeter.classList.add('visible');
+          elevFill.style.height = '35%';
+          elevVal.textContent = '28 FT';
+
+          topBadge.classList.add('green');
+          topBadge.textContent = 'PRESSURE BALANCED';
+          mainBanner.innerHTML = 'पानी का लेवल <span class="cyan">बराबर हो गया</span>';
+          calloutCard.classList.add('visible', 'success');
+          calloutCard.style.top = '1120px';
+          calloutIcon.innerHTML = SVG_CHECK;
+          calloutText.textContent = 'LEVEL EQUALIZED ✓';
+        } else if (lt < 7.2) {
+          g2 = smoothstep(3.6, 4.9, lt);
+          shipX = lerp(0.0, 48.0, smoothstep(4.6, 7.2, lt));
+          shipY = 8.0;
+
+          camPos = lerpVec([24, 30, 52], [38, 46, 62], smoothstep(3.6, 7.2, lt));
+          camLook = lerpVec([22, 10, 0], [36, 12, 0], smoothstep(3.6, 7.2, lt));
+
+          elevMeter.classList.add('visible');
+          elevFill.style.height = '35%';
+          elevVal.textContent = '28 FT';
+
+          topBadge.classList.add('amber');
+          topBadge.textContent = 'FRONT GATE OPENS';
+          mainBanner.innerHTML = 'सामने का गेट खुला, <span class="accent">जहाज आगे बढ़ा</span>';
+        } else {
+          const u = smoothstep(7.2, 11.6, lt);
+          g2 = 1.0 - smoothstep(7.2, 8.0, lt);
+          g3 = smoothstep(8.4, 9.2, lt);
+          g4 = smoothstep(10.0, 10.9, lt);
+          w2 = lerp(8.0, 16.0, smoothstep(7.3, 8.5, lt));
+          w3 = lerp(16.0, 24.0, smoothstep(8.8, 10.2, lt));
+
+          shipX = lerp(48.0, 110.0, u);
+          if (shipX < 72) shipY = w2;
+          else shipY = lerp(w2, w3, smoothstep(70, 78, shipX));
+
+          stepGlow1.visible = true;
+          stepGlow2.visible = u > 0.25;
+          stepGlow3.visible = u > 0.62;
+
+          stepsLadder.classList.add('visible');
+          tier1.classList.add('active');
+          if (u > 0.25) tier2.classList.add('active'); else tier2.classList.remove('active');
+          if (u > 0.62) tier3.classList.add('active'); else tier3.classList.remove('active');
+
+          elevMeter.classList.add('visible');
+          const ftTotal = Math.round(lerp(28, 85, u));
+          elevFill.style.height = `${Math.round(lerp(35, 100, u))}%`;
+          elevVal.textContent = `${ftTotal} FT`;
+
+          // High wide 3/4 view tracking the climbing ship + all 3 stepped chambers inside 9:16!
+          camPos = lerpVec([38, 46, 62], [74, 106, 192], u);
+          camLook = lerpVec([36, 12, 0], [82, 18, -4], u);
+
+          topBadge.classList.add('amber');
+          topBadge.textContent = '3-STEP WATER STAIRCASE';
+          mainBanner.innerHTML = '3 बार प्रोसेस = <span class="accent">85 फीट ऊपर!</span>';
+        }
+        sceneTag.textContent = '3-STAGE LOCK ASCENSION';
+      }
+      // SCENE 5: s5.start -> s5.end (EPIC WIDE 3D AERIAL SHOT OF PANAMA CANAL)
+      else if (t < s5.end) {
+        const lt = t - s5.start;
+        const u = smoothstep(0, s5.duration, lt);
+        w1 = 8.0; w2 = 16.0; w3 = 24.0;
+        g4 = 1.0; g3 = 0.0; g2 = 0.0; g1 = 0.0;
+
+        shipX = lerp(114, 168, u);
+        shipY = 24.0;
+        bgShip.position.set(lerp(46, 78, u), 16.0, -23);
+
+        // Sweeping aerial flyover framing BOTH the sailing hero ship on Gatun Lake & locks behind!
+        camPos = lerpVec([74, 106, 192], [156, 94, 166], u);
+        camLook = lerpVec([82, 18, -4], [146, 22, -6], u);
+
+        topBadge.classList.add('gold');
+        topBadge.textContent = '100+ YEARS • ZERO CRANES';
+        mainBanner.innerHTML = 'दुनिया की मशहूर <span class="accent">पनामा नहर</span>';
+        sceneTag.textContent = 'PANAMA CANAL • ENGINEERING MARVEL';
+      }
+      // SCENE 6: s6.start -> s6.end (ENGAGEMENT CTA)
+      else {
+        const lt = t - s6.start;
+        const u = smoothstep(0, s6.duration, lt);
+        w1 = 8.0; w2 = 16.0; w3 = 24.0;
+        g4 = 1.0;
+        shipX = lerp(168, 196, u);
+        shipY = 24.0;
+        bgShip.position.set(lerp(78, 92, u), 16.0, -23);
+
+        // Frame ship clearly in the upper half ABOVE the CTA panel!
+        camPos = lerpVec([156, 94, 166], [202, 54, 72], smoothstep(0, 0.72, u));
+        camLook = lerpVec([146, 22, -6], [188, 15, 0], smoothstep(0, 0.72, u));
+
+        ctaPanel.classList.add('visible');
+        if (lt > 1.8) ctaLike.classList.add('pulse');
+        if (lt > 3.0) ctaComment.classList.add('pulse');
+
+        topBadge.classList.add('amber');
+        topBadge.textContent = 'THANKS FOR WATCHING';
+        mainBanner.innerHTML = 'पसंद आया तो <span class="accent">लाइक & कमेंट</span> करें!';
+        sceneTag.textContent = 'COMMENT NEXT 3D MACHINE!';
+      }
+
+      setChamber1WaterLevel(w1);
+      setChamber2WaterLevel(w2);
+      setChamber3WaterLevel(w3);
+
+      gate1.userData.setOpen(g1);
+      gate2.userData.setOpen(g2);
+      gate3.userData.setOpen(g3);
+      gate4.userData.setOpen(g4);
+
+      const vRot = lerp(0, Math.PI / 2, valveOpen);
+      valve1.userData.discGroup.rotation.z = vRot;
+      valve2.userData.discGroup.rotation.z = vRot;
+      const vCol = new THREE.Color().lerpColors(new THREE.Color(0xef4444), new THREE.Color(0x10b981), valveOpen);
+      valve1.userData.wheelMat.color.copy(vCol);
+      valve1.userData.wheelMat.emissive.copy(vCol);
+      valve2.userData.wheelMat.color.copy(vCol);
+      valve2.userData.wheelMat.emissive.copy(vCol);
+
+      updateGravityFlowParticles(t, flowIntensity, w1);
+
+      heroShip.position.set(
+        shipX,
+        shipY + Math.sin(t * 2.1) * 0.14,
+        shipZ
+      );
+      heroShip.rotation.z = Math.sin(t * 1.6) * 0.008;
+      heroShip.rotation.x = Math.cos(t * 1.9) * 0.006;
+
+      camera.position.copy(camPos);
+      camera.lookAt(camLook);
+
+      updateSubtitles(t);
+      renderer.render(scene, camera);
+    };
+
+    window.setVideoTime(0);
+    window.__SCENE_READY__ = true;
+  </script>
+</body>
+</html>

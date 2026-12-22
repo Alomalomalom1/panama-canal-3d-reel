@@ -1,0 +1,3007 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total_duration": 56.1865,
+  "total_frames": 1686,
+  "scenes": [
+    {
+      "id": "scene1",
+      "label": "हुक",
+      "screen_title": "बिना क्रेन, जहाज ऊपर कैसे चढ़ेगा?",
+      "start": 0.0,
+      "end": 5.5397,
+      "duration": 5.5397,
+      "words": [
+        {
+          "text": "बिना",
+          "local_start": 0.08,
+          "local_end": 0.3578,
+          "global_start": 0.08,
+          "global_end": 0.3578
+        },
+        {
+          "text": "किसी",
+          "local_start": 0.3014,
+          "local_end": 0.5593,
+          "global_start": 0.3014,
+          "global_end": 0.5593
+        },
+        {
+          "text": "क्रेन",
+          "local_start": 0.5693,
+          "local_end": 0.8371,
+          "global_start": 0.5693,
+          "global_end": 0.8371
+        },
+        {
+          "text": "या",
+          "local_start": 0.847,
+          "local_end": 0.9661,
+          "global_start": 0.847,
+          "global_end": 0.9661
+        },
+        {
+          "text": "मोटर",
+          "local_start": 0.9661,
+          "local_end": 1.3034,
+          "global_start": 0.9661,
+          "global_end": 1.3034
+        },
+        {
+          "text": "के",
+          "local_start": 1.3034,
+          "local_end": 1.5018,
+          "global_start": 1.3034,
+          "global_end": 1.5018
+        },
+        {
+          "text": "50",
+          "local_start": 1.6605,
+          "local_end": 2.0574,
+          "global_start": 1.6605,
+          "global_end": 2.0574
+        },
+        {
+          "text": "हज़ार",
+          "local_start": 2.0574,
+          "local_end": 2.355,
+          "global_start": 2.0574,
+          "global_end": 2.355
+        },
+        {
+          "text": "टन",
+          "local_start": 2.355,
+          "local_end": 2.5236,
+          "global_start": 2.355,
+          "global_end": 2.5236
+        },
+        {
+          "text": "के",
+          "local_start": 2.5633,
+          "local_end": 2.7221,
+          "global_start": 2.5633,
+          "global_end": 2.7221
+        },
+        {
+          "text": "इस",
+          "local_start": 2.7816,
+          "local_end": 2.9105,
+          "global_start": 2.7816,
+          "global_end": 2.9105
+        },
+        {
+          "text": "जहाज",
+          "local_start": 2.9105,
+          "local_end": 3.2875,
+          "global_start": 2.9105,
+          "global_end": 3.2875
+        },
+        {
+          "text": "को",
+          "local_start": 3.2875,
+          "local_end": 3.4066,
+          "global_start": 3.2875,
+          "global_end": 3.4066
+        },
+        {
+          "text": "पहाड़",
+          "local_start": 3.4066,
+          "local_end": 3.7538,
+          "global_start": 3.4066,
+          "global_end": 3.7538
+        },
+        {
+          "text": "के",
+          "local_start": 3.7538,
+          "local_end": 3.8827,
+          "global_start": 3.7538,
+          "global_end": 3.8827
+        },
+        {
+          "text": "ऊपर",
+          "local_start": 3.8827,
+          "local_end": 4.1506,
+          "global_start": 3.8827,
+          "global_end": 4.1506
+        },
+        {
+          "text": "कैसे",
+          "local_start": 4.1506,
+          "local_end": 4.4581,
+          "global_start": 4.1506,
+          "global_end": 4.4581
+        },
+        {
+          "text": "चढ़ाया",
+          "local_start": 4.478,
+          "local_end": 4.8649,
+          "global_start": 4.478,
+          "global_end": 4.8649
+        },
+        {
+          "text": "जाता",
+          "local_start": 4.8649,
+          "local_end": 5.1328,
+          "global_start": 4.8649,
+          "global_end": 5.1328
+        },
+        {
+          "text": "है",
+          "local_start": 5.1427,
+          "local_end": 5.3907,
+          "global_start": 5.1427,
+          "global_end": 5.3907
+        }
+      ],
+      "captions": [
+        {
+          "text": "बिना किसी क्रेन या मोटर के",
+          "start": 0.08,
+          "end": 1.6605,
+          "words": [
+            {
+              "text": "बिना",
+              "local_start": 0.08,
+              "local_end": 0.3578,
+              "global_start": 0.08,
+              "global_end": 0.3578
+            },
+            {
+              "text": "किसी",
+              "local_start": 0.3014,
+              "local_end": 0.5593,
+              "global_start": 0.3014,
+              "global_end": 0.5593
+            },
+            {
+              "text": "क्रेन",
+              "local_start": 0.5693,
+              "local_end": 0.8371,
+              "global_start": 0.5693,
+              "global_end": 0.8371
+            },
+            {
+              "text": "या",
+              "local_start": 0.847,
+              "local_end": 0.9661,
+              "global_start": 0.847,
+              "global_end": 0.9661
+            },
+            {
+              "text": "मोटर",
+              "local_start": 0.9661,
+              "local_end": 1.3034,
+              "global_start": 0.9661,
+              "global_end": 1.3034
+            },
+            {
+              "text": "के",
+              "local_start": 1.3034,
+              "local_end": 1.5018,
+              "global_start": 1.3034,
+              "global_end": 1.5018
+            }
+          ]
+        },
+        {
+          "text": "50 हज़ार टन के",
+          "start": 1.6605,
+          "end": 2.7816,
+          "words": [
+            {
+              "text": "50",
+              "local_start": 1.6605,
+              "local_end": 2.0574,
+              "global_start": 1.6605,
+              "global_end": 2.0574
+            },
+            {
+              "text": "हज़ार",
+              "local_start": 2.0574,
+              "local_end": 2.355,
+              "global_start": 2.0574,
+              "global_end": 2.355
+            },
+            {
+              "text": "टन",
+              "local_start": 2.355,
+              "local_end": 2.5236,
+              "global_start": 2.355,
+              "global_end": 2.5236
+            },
+            {
+              "text": "के",
+              "local_start": 2.5633,
+              "local_end": 2.7221,
+              "global_start": 2.5633,
+              "global_end": 2.7221
+            }
+          ]
+        },
+        {
+          "text": "इस जहाज को पहाड़ के",
+          "start": 2.7816,
+          "end": 3.8827,
+          "words": [
+            {
+              "text": "इस",
+              "local_start": 2.7816,
+              "local_end": 2.9105,
+              "global_start": 2.7816,
+              "global_end": 2.9105
+            },
+            {
+              "text": "जहाज",
+              "local_start": 2.9105,
+              "local_end": 3.2875,
+              "global_start": 2.9105,
+              "global_end": 3.2875
+            },
+            {
+              "text": "को",
+              "local_start": 3.2875,
+              "local_end": 3.4066,
+              "global_start": 3.2875,
+              "global_end": 3.4066
+            },
+            {
+              "text": "पहाड़",
+              "local_start": 3.4066,
+              "local_end": 3.7538,
+              "global_start": 3.4066,
+              "global_end": 3.7538
+            },
+            {
+              "text": "के",
+              "local_start": 3.7538,
+              "local_end": 3.8827,
+              "global_start": 3.7538,
+              "global_end": 3.8827
+            }
+          ]
+        },
+        {
+          "text": "ऊपर कैसे चढ़ाया जाता है",
+          "start": 3.8827,
+          "end": 5.4897,
+          "words": [
+            {
+              "text": "ऊपर",
+              "local_start": 3.8827,
+              "local_end": 4.1506,
+              "global_start": 3.8827,
+              "global_end": 4.1506
+            },
+            {
+              "text": "कैसे",
+              "local_start": 4.1506,
+              "local_end": 4.4581,
+              "global_start": 4.1506,
+              "global_end": 4.4581
+            },
+            {
+              "text": "चढ़ाया",
+              "local_start": 4.478,
+              "local_end": 4.8649,
+              "global_start": 4.478,
+              "global_end": 4.8649
+            },
+            {
+              "text": "जाता",
+              "local_start": 4.8649,
+              "local_end": 5.1328,
+              "global_start": 4.8649,
+              "global_end": 5.1328
+            },
+            {
+              "text": "है",
+              "local_start": 5.1427,
+              "local_end": 5.3907,
+              "global_start": 5.1427,
+              "global_end": 5.3907
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "label": "समस्या और पहला स्टेप",
+      "screen_title": "लॉक सिस्टम (LOCK SYSTEM)",
+      "start": 5.5397,
+      "end": 17.1015,
+      "duration": 11.5618,
+      "words": [
+        {
+          "text": "जहाज",
+          "local_start": 0.08,
+          "local_end": 0.4868,
+          "global_start": 5.6197,
+          "global_end": 6.0265
+        },
+        {
+          "text": "पानी",
+          "local_start": 0.4302,
+          "local_end": 0.698,
+          "global_start": 5.9699,
+          "global_end": 6.2377
+        },
+        {
+          "text": "में",
+          "local_start": 0.7278,
+          "local_end": 0.8567,
+          "global_start": 6.2675,
+          "global_end": 6.3965
+        },
+        {
+          "text": "सीधी",
+          "local_start": 0.8568,
+          "local_end": 1.1841,
+          "global_start": 6.3965,
+          "global_end": 6.7238
+        },
+        {
+          "text": "चढ़ाई",
+          "local_start": 1.204,
+          "local_end": 1.5611,
+          "global_start": 6.7437,
+          "global_end": 7.1008
+        },
+        {
+          "text": "नहीं",
+          "local_start": 1.5611,
+          "local_end": 1.7595,
+          "global_start": 7.1008,
+          "global_end": 7.2992
+        },
+        {
+          "text": "कर",
+          "local_start": 1.7595,
+          "local_end": 1.9183,
+          "global_start": 7.2992,
+          "global_end": 7.458
+        },
+        {
+          "text": "सकता",
+          "local_start": 1.9183,
+          "local_end": 2.2754,
+          "global_start": 7.458,
+          "global_end": 7.8151
+        },
+        {
+          "text": "इसलिए",
+          "local_start": 2.4495,
+          "local_end": 2.8562,
+          "global_start": 7.9892,
+          "global_end": 8.3959
+        },
+        {
+          "text": "इंजीनियरों",
+          "local_start": 2.8704,
+          "local_end": 3.3565,
+          "global_start": 8.4101,
+          "global_end": 8.8962
+        },
+        {
+          "text": "ने",
+          "local_start": 3.3565,
+          "local_end": 3.4855,
+          "global_start": 8.8962,
+          "global_end": 9.0252
+        },
+        {
+          "text": "पानी",
+          "local_start": 3.4855,
+          "local_end": 3.8029,
+          "global_start": 9.0252,
+          "global_end": 9.3426
+        },
+        {
+          "text": "की",
+          "local_start": 3.8029,
+          "local_end": 3.9517,
+          "global_start": 9.3426,
+          "global_end": 9.4914
+        },
+        {
+          "text": "एक",
+          "local_start": 4.0212,
+          "local_end": 4.2196,
+          "global_start": 9.5609,
+          "global_end": 9.7593
+        },
+        {
+          "text": "सीढ़ी",
+          "local_start": 4.2196,
+          "local_end": 4.547,
+          "global_start": 9.7593,
+          "global_end": 10.0867
+        },
+        {
+          "text": "बनाई",
+          "local_start": 4.547,
+          "local_end": 4.9537,
+          "global_start": 10.0867,
+          "global_end": 10.4934
+        },
+        {
+          "text": "जिसे",
+          "local_start": 5.1224,
+          "local_end": 5.41,
+          "global_start": 10.6621,
+          "global_end": 10.9497
+        },
+        {
+          "text": "लॉक",
+          "local_start": 5.41,
+          "local_end": 5.658,
+          "global_start": 10.9497,
+          "global_end": 11.1977
+        },
+        {
+          "text": "सिस्टम",
+          "local_start": 5.6581,
+          "local_end": 6.0053,
+          "global_start": 11.1978,
+          "global_end": 11.545
+        },
+        {
+          "text": "कहते",
+          "local_start": 6.035,
+          "local_end": 6.3525,
+          "global_start": 11.5747,
+          "global_end": 11.8922
+        },
+        {
+          "text": "हैं",
+          "local_start": 6.3624,
+          "local_end": 6.9775,
+          "global_start": 11.9021,
+          "global_end": 12.5172
+        },
+        {
+          "text": "सबसे",
+          "local_start": 6.7401,
+          "local_end": 7.1072,
+          "global_start": 12.2798,
+          "global_end": 12.6469
+        },
+        {
+          "text": "पहले",
+          "local_start": 7.0435,
+          "local_end": 7.361,
+          "global_start": 12.5832,
+          "global_end": 12.9007
+        },
+        {
+          "text": "जहाज",
+          "local_start": 7.3709,
+          "local_end": 7.7776,
+          "global_start": 12.9106,
+          "global_end": 13.3173
+        },
+        {
+          "text": "एक",
+          "local_start": 7.8372,
+          "local_end": 8.0157,
+          "global_start": 13.3769,
+          "global_end": 13.5554
+        },
+        {
+          "text": "बड़े",
+          "local_start": 8.0157,
+          "local_end": 8.2836,
+          "global_start": 13.5554,
+          "global_end": 13.8233
+        },
+        {
+          "text": "चैंबर",
+          "local_start": 8.3034,
+          "local_end": 8.6308,
+          "global_start": 13.8431,
+          "global_end": 14.1705
+        },
+        {
+          "text": "में",
+          "local_start": 8.6308,
+          "local_end": 8.7597,
+          "global_start": 14.1705,
+          "global_end": 14.2995
+        },
+        {
+          "text": "जाता",
+          "local_start": 8.7598,
+          "local_end": 9.0673,
+          "global_start": 14.2995,
+          "global_end": 14.607
+        },
+        {
+          "text": "है",
+          "local_start": 9.0673,
+          "local_end": 9.2855,
+          "global_start": 14.607,
+          "global_end": 14.8252
+        },
+        {
+          "text": "और",
+          "local_start": 9.4641,
+          "local_end": 9.6229,
+          "global_start": 15.0038,
+          "global_end": 15.1626
+        },
+        {
+          "text": "पीछे",
+          "local_start": 9.6427,
+          "local_end": 9.9602,
+          "global_start": 15.1824,
+          "global_end": 15.4999
+        },
+        {
+          "text": "का",
+          "local_start": 9.9701,
+          "local_end": 10.099,
+          "global_start": 15.5098,
+          "global_end": 15.6387
+        },
+        {
+          "text": "दरवाज़ा",
+          "local_start": 10.099,
+          "local_end": 10.5256,
+          "global_start": 15.6387,
+          "global_end": 16.0653
+        },
+        {
+          "text": "बंद",
+          "local_start": 10.5256,
+          "local_end": 10.7439,
+          "global_start": 16.0653,
+          "global_end": 16.2836
+        },
+        {
+          "text": "हो",
+          "local_start": 10.7439,
+          "local_end": 10.8827,
+          "global_start": 16.2836,
+          "global_end": 16.4225
+        },
+        {
+          "text": "जाता",
+          "local_start": 10.8927,
+          "local_end": 11.1804,
+          "global_start": 16.4324,
+          "global_end": 16.7201
+        },
+        {
+          "text": "है",
+          "local_start": 11.1804,
+          "local_end": 11.4284,
+          "global_start": 16.7201,
+          "global_end": 16.9681
+        }
+      ],
+      "captions": [
+        {
+          "text": "जहाज पानी में सीधी",
+          "start": 5.6197,
+          "end": 6.7437,
+          "words": [
+            {
+              "text": "जहाज",
+              "local_start": 0.08,
+              "local_end": 0.4868,
+              "global_start": 5.6197,
+              "global_end": 6.0265
+            },
+            {
+              "text": "पानी",
+              "local_start": 0.4302,
+              "local_end": 0.698,
+              "global_start": 5.9699,
+              "global_end": 6.2377
+            },
+            {
+              "text": "में",
+              "local_start": 0.7278,
+              "local_end": 0.8567,
+              "global_start": 6.2675,
+              "global_end": 6.3965
+            },
+            {
+              "text": "सीधी",
+              "local_start": 0.8568,
+              "local_end": 1.1841,
+              "global_start": 6.3965,
+              "global_end": 6.7238
+            }
+          ]
+        },
+        {
+          "text": "चढ़ाई नहीं कर सकता",
+          "start": 6.7437,
+          "end": 7.9892,
+          "words": [
+            {
+              "text": "चढ़ाई",
+              "local_start": 1.204,
+              "local_end": 1.5611,
+              "global_start": 6.7437,
+              "global_end": 7.1008
+            },
+            {
+              "text": "नहीं",
+              "local_start": 1.5611,
+              "local_end": 1.7595,
+              "global_start": 7.1008,
+              "global_end": 7.2992
+            },
+            {
+              "text": "कर",
+              "local_start": 1.7595,
+              "local_end": 1.9183,
+              "global_start": 7.2992,
+              "global_end": 7.458
+            },
+            {
+              "text": "सकता",
+              "local_start": 1.9183,
+              "local_end": 2.2754,
+              "global_start": 7.458,
+              "global_end": 7.8151
+            }
+          ]
+        },
+        {
+          "text": "इसलिए इंजीनियरों ने पानी की",
+          "start": 7.9892,
+          "end": 9.5609,
+          "words": [
+            {
+              "text": "इसलिए",
+              "local_start": 2.4495,
+              "local_end": 2.8562,
+              "global_start": 7.9892,
+              "global_end": 8.3959
+            },
+            {
+              "text": "इंजीनियरों",
+              "local_start": 2.8704,
+              "local_end": 3.3565,
+              "global_start": 8.4101,
+              "global_end": 8.8962
+            },
+            {
+              "text": "ने",
+              "local_start": 3.3565,
+              "local_end": 3.4855,
+              "global_start": 8.8962,
+              "global_end": 9.0252
+            },
+            {
+              "text": "पानी",
+              "local_start": 3.4855,
+              "local_end": 3.8029,
+              "global_start": 9.0252,
+              "global_end": 9.3426
+            },
+            {
+              "text": "की",
+              "local_start": 3.8029,
+              "local_end": 3.9517,
+              "global_start": 9.3426,
+              "global_end": 9.4914
+            }
+          ]
+        },
+        {
+          "text": "एक सीढ़ी बनाई",
+          "start": 9.5609,
+          "end": 10.6621,
+          "words": [
+            {
+              "text": "एक",
+              "local_start": 4.0212,
+              "local_end": 4.2196,
+              "global_start": 9.5609,
+              "global_end": 9.7593
+            },
+            {
+              "text": "सीढ़ी",
+              "local_start": 4.2196,
+              "local_end": 4.547,
+              "global_start": 9.7593,
+              "global_end": 10.0867
+            },
+            {
+              "text": "बनाई",
+              "local_start": 4.547,
+              "local_end": 4.9537,
+              "global_start": 10.0867,
+              "global_end": 10.4934
+            }
+          ]
+        },
+        {
+          "text": "जिसे लॉक सिस्टम कहते हैं",
+          "start": 10.6621,
+          "end": 12.5172,
+          "words": [
+            {
+              "text": "जिसे",
+              "local_start": 5.1224,
+              "local_end": 5.41,
+              "global_start": 10.6621,
+              "global_end": 10.9497
+            },
+            {
+              "text": "लॉक",
+              "local_start": 5.41,
+              "local_end": 5.658,
+              "global_start": 10.9497,
+              "global_end": 11.1977
+            },
+            {
+              "text": "सिस्टम",
+              "local_start": 5.6581,
+              "local_end": 6.0053,
+              "global_start": 11.1978,
+              "global_end": 11.545
+            },
+            {
+              "text": "कहते",
+              "local_start": 6.035,
+              "local_end": 6.3525,
+              "global_start": 11.5747,
+              "global_end": 11.8922
+            },
+            {
+              "text": "हैं",
+              "local_start": 6.3624,
+              "local_end": 6.9775,
+              "global_start": 11.9021,
+              "global_end": 12.5172
+            }
+          ]
+        },
+        {
+          "text": "सबसे पहले जहाज एक बड़े",
+          "start": 12.2798,
+          "end": 13.8431,
+          "words": [
+            {
+              "text": "सबसे",
+              "local_start": 6.7401,
+              "local_end": 7.1072,
+              "global_start": 12.2798,
+              "global_end": 12.6469
+            },
+            {
+              "text": "पहले",
+              "local_start": 7.0435,
+              "local_end": 7.361,
+              "global_start": 12.5832,
+              "global_end": 12.9007
+            },
+            {
+              "text": "जहाज",
+              "local_start": 7.3709,
+              "local_end": 7.7776,
+              "global_start": 12.9106,
+              "global_end": 13.3173
+            },
+            {
+              "text": "एक",
+              "local_start": 7.8372,
+              "local_end": 8.0157,
+              "global_start": 13.3769,
+              "global_end": 13.5554
+            },
+            {
+              "text": "बड़े",
+              "local_start": 8.0157,
+              "local_end": 8.2836,
+              "global_start": 13.5554,
+              "global_end": 13.8233
+            }
+          ]
+        },
+        {
+          "text": "चैंबर में जाता है",
+          "start": 13.8431,
+          "end": 15.0038,
+          "words": [
+            {
+              "text": "चैंबर",
+              "local_start": 8.3034,
+              "local_end": 8.6308,
+              "global_start": 13.8431,
+              "global_end": 14.1705
+            },
+            {
+              "text": "में",
+              "local_start": 8.6308,
+              "local_end": 8.7597,
+              "global_start": 14.1705,
+              "global_end": 14.2995
+            },
+            {
+              "text": "जाता",
+              "local_start": 8.7598,
+              "local_end": 9.0673,
+              "global_start": 14.2995,
+              "global_end": 14.607
+            },
+            {
+              "text": "है",
+              "local_start": 9.0673,
+              "local_end": 9.2855,
+              "global_start": 14.607,
+              "global_end": 14.8252
+            }
+          ]
+        },
+        {
+          "text": "और पीछे का दरवाज़ा",
+          "start": 15.0038,
+          "end": 16.0653,
+          "words": [
+            {
+              "text": "और",
+              "local_start": 9.4641,
+              "local_end": 9.6229,
+              "global_start": 15.0038,
+              "global_end": 15.1626
+            },
+            {
+              "text": "पीछे",
+              "local_start": 9.6427,
+              "local_end": 9.9602,
+              "global_start": 15.1824,
+              "global_end": 15.4999
+            },
+            {
+              "text": "का",
+              "local_start": 9.9701,
+              "local_end": 10.099,
+              "global_start": 15.5098,
+              "global_end": 15.6387
+            },
+            {
+              "text": "दरवाज़ा",
+              "local_start": 10.099,
+              "local_end": 10.5256,
+              "global_start": 15.6387,
+              "global_end": 16.0653
+            }
+          ]
+        },
+        {
+          "text": "बंद हो जाता है",
+          "start": 16.0653,
+          "end": 17.0515,
+          "words": [
+            {
+              "text": "बंद",
+              "local_start": 10.5256,
+              "local_end": 10.7439,
+              "global_start": 16.0653,
+              "global_end": 16.2836
+            },
+            {
+              "text": "हो",
+              "local_start": 10.7439,
+              "local_end": 10.8827,
+              "global_start": 16.2836,
+              "global_end": 16.4225
+            },
+            {
+              "text": "जाता",
+              "local_start": 10.8927,
+              "local_end": 11.1804,
+              "global_start": 16.4324,
+              "global_end": 16.7201
+            },
+            {
+              "text": "है",
+              "local_start": 11.1804,
+              "local_end": 11.4284,
+              "global_start": 16.7201,
+              "global_end": 16.9681
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "label": "असली मैकेनिज्म",
+      "screen_title": "GRAVITY FLOW",
+      "start": 17.1015,
+      "end": 28.8919,
+      "duration": 11.7904,
+      "words": [
+        {
+          "text": "अब",
+          "local_start": 0.08,
+          "local_end": 0.2388,
+          "global_start": 17.1815,
+          "global_end": 17.3403
+        },
+        {
+          "text": "नीचे",
+          "local_start": 0.2047,
+          "local_end": 0.5321,
+          "global_start": 17.3062,
+          "global_end": 17.6336
+        },
+        {
+          "text": "लगे",
+          "local_start": 0.5321,
+          "local_end": 0.8,
+          "global_start": 17.6336,
+          "global_end": 17.9015
+        },
+        {
+          "text": "वाल्व",
+          "local_start": 0.8,
+          "local_end": 1.1075,
+          "global_start": 17.9015,
+          "global_end": 18.209
+        },
+        {
+          "text": "खोले",
+          "local_start": 1.1075,
+          "local_end": 1.3952,
+          "global_start": 18.209,
+          "global_end": 18.4967
+        },
+        {
+          "text": "जाते",
+          "local_start": 1.4051,
+          "local_end": 1.7028,
+          "global_start": 18.5066,
+          "global_end": 18.8043
+        },
+        {
+          "text": "हैं",
+          "local_start": 1.7226,
+          "local_end": 2.3278,
+          "global_start": 18.8241,
+          "global_end": 19.4293
+        },
+        {
+          "text": "यहाँ",
+          "local_start": 2.0962,
+          "local_end": 2.374,
+          "global_start": 19.1977,
+          "global_end": 19.4755
+        },
+        {
+          "text": "कोई",
+          "local_start": 2.3213,
+          "local_end": 2.5693,
+          "global_start": 19.4228,
+          "global_end": 19.6708
+        },
+        {
+          "text": "पंप",
+          "local_start": 2.5693,
+          "local_end": 2.8173,
+          "global_start": 19.6708,
+          "global_end": 19.9188
+        },
+        {
+          "text": "नहीं",
+          "local_start": 2.8173,
+          "local_end": 3.0951,
+          "global_start": 19.9188,
+          "global_end": 20.1966
+        },
+        {
+          "text": "है",
+          "local_start": 3.0951,
+          "local_end": 3.2935,
+          "global_start": 20.1966,
+          "global_end": 20.395
+        },
+        {
+          "text": "सिर्फ",
+          "local_start": 3.5713,
+          "local_end": 3.8788,
+          "global_start": 20.6728,
+          "global_end": 20.9803
+        },
+        {
+          "text": "ग्रैविटी",
+          "local_start": 3.8788,
+          "local_end": 4.2756,
+          "global_start": 20.9803,
+          "global_end": 21.3771
+        },
+        {
+          "text": "से",
+          "local_start": 4.2856,
+          "local_end": 4.4542,
+          "global_start": 21.3871,
+          "global_end": 21.5557
+        },
+        {
+          "text": "ऊपर",
+          "local_start": 4.484,
+          "local_end": 4.7717,
+          "global_start": 21.5855,
+          "global_end": 21.8732
+        },
+        {
+          "text": "वाली",
+          "local_start": 4.7816,
+          "local_end": 5.0891,
+          "global_start": 21.8831,
+          "global_end": 22.1906
+        },
+        {
+          "text": "झील",
+          "local_start": 5.0991,
+          "local_end": 5.3371,
+          "global_start": 22.2006,
+          "global_end": 22.4386
+        },
+        {
+          "text": "का",
+          "local_start": 5.3967,
+          "local_end": 5.4959,
+          "global_start": 22.4982,
+          "global_end": 22.5974
+        },
+        {
+          "text": "पानी",
+          "local_start": 5.5058,
+          "local_end": 5.7935,
+          "global_start": 22.6073,
+          "global_end": 22.895
+        },
+        {
+          "text": "अंदर",
+          "local_start": 5.8431,
+          "local_end": 6.1308,
+          "global_start": 22.9446,
+          "global_end": 23.2323
+        },
+        {
+          "text": "भरता",
+          "local_start": 6.1308,
+          "local_end": 6.4879,
+          "global_start": 23.2323,
+          "global_end": 23.5894
+        },
+        {
+          "text": "है",
+          "local_start": 6.4879,
+          "local_end": 6.7359,
+          "global_start": 23.5894,
+          "global_end": 23.8374
+        },
+        {
+          "text": "जैसे-जैसे",
+          "local_start": 6.8348,
+          "local_end": 7.4697,
+          "global_start": 23.9363,
+          "global_end": 24.5712
+        },
+        {
+          "text": "पानी",
+          "local_start": 7.4191,
+          "local_end": 7.6969,
+          "global_start": 24.5206,
+          "global_end": 24.7984
+        },
+        {
+          "text": "बढ़ता",
+          "local_start": 7.7068,
+          "local_end": 8.0739,
+          "global_start": 24.8083,
+          "global_end": 25.1754
+        },
+        {
+          "text": "है",
+          "local_start": 8.0739,
+          "local_end": 8.2723,
+          "global_start": 25.1754,
+          "global_end": 25.3738
+        },
+        {
+          "text": "यह",
+          "local_start": 8.5004,
+          "local_end": 8.6691,
+          "global_start": 25.6019,
+          "global_end": 25.7706
+        },
+        {
+          "text": "भारी",
+          "local_start": 8.6691,
+          "local_end": 9.0064,
+          "global_start": 25.7706,
+          "global_end": 26.1079
+        },
+        {
+          "text": "जहाज",
+          "local_start": 9.0064,
+          "local_end": 9.4032,
+          "global_start": 26.1079,
+          "global_end": 26.5047
+        },
+        {
+          "text": "खुद-ब-खुद",
+          "local_start": 9.4131,
+          "local_end": 9.9191,
+          "global_start": 26.5146,
+          "global_end": 27.0206
+        },
+        {
+          "text": "लिफ्ट",
+          "local_start": 9.929,
+          "local_end": 10.1969,
+          "global_start": 27.0305,
+          "global_end": 27.2984
+        },
+        {
+          "text": "की",
+          "local_start": 10.2266,
+          "local_end": 10.3259,
+          "global_start": 27.3281,
+          "global_end": 27.4274
+        },
+        {
+          "text": "तरह",
+          "local_start": 10.3358,
+          "local_end": 10.5838,
+          "global_start": 27.4373,
+          "global_end": 27.6853
+        },
+        {
+          "text": "ऊपर",
+          "local_start": 10.6135,
+          "local_end": 10.8814,
+          "global_start": 27.715,
+          "global_end": 27.9829
+        },
+        {
+          "text": "उठ",
+          "local_start": 10.9508,
+          "local_end": 11.0599,
+          "global_start": 28.0523,
+          "global_end": 28.1614
+        },
+        {
+          "text": "जाता",
+          "local_start": 11.0897,
+          "local_end": 11.4072,
+          "global_start": 28.1912,
+          "global_end": 28.5087
+        },
+        {
+          "text": "है",
+          "local_start": 11.4072,
+          "local_end": 11.6552,
+          "global_start": 28.5087,
+          "global_end": 28.7567
+        }
+      ],
+      "captions": [
+        {
+          "text": "अब नीचे लगे वाल्व",
+          "start": 17.1815,
+          "end": 18.209,
+          "words": [
+            {
+              "text": "अब",
+              "local_start": 0.08,
+              "local_end": 0.2388,
+              "global_start": 17.1815,
+              "global_end": 17.3403
+            },
+            {
+              "text": "नीचे",
+              "local_start": 0.2047,
+              "local_end": 0.5321,
+              "global_start": 17.3062,
+              "global_end": 17.6336
+            },
+            {
+              "text": "लगे",
+              "local_start": 0.5321,
+              "local_end": 0.8,
+              "global_start": 17.6336,
+              "global_end": 17.9015
+            },
+            {
+              "text": "वाल्व",
+              "local_start": 0.8,
+              "local_end": 1.1075,
+              "global_start": 17.9015,
+              "global_end": 18.209
+            }
+          ]
+        },
+        {
+          "text": "खोले जाते हैं",
+          "start": 18.209,
+          "end": 19.4293,
+          "words": [
+            {
+              "text": "खोले",
+              "local_start": 1.1075,
+              "local_end": 1.3952,
+              "global_start": 18.209,
+              "global_end": 18.4967
+            },
+            {
+              "text": "जाते",
+              "local_start": 1.4051,
+              "local_end": 1.7028,
+              "global_start": 18.5066,
+              "global_end": 18.8043
+            },
+            {
+              "text": "हैं",
+              "local_start": 1.7226,
+              "local_end": 2.3278,
+              "global_start": 18.8241,
+              "global_end": 19.4293
+            }
+          ]
+        },
+        {
+          "text": "यहाँ कोई पंप नहीं है",
+          "start": 19.1977,
+          "end": 20.6728,
+          "words": [
+            {
+              "text": "यहाँ",
+              "local_start": 2.0962,
+              "local_end": 2.374,
+              "global_start": 19.1977,
+              "global_end": 19.4755
+            },
+            {
+              "text": "कोई",
+              "local_start": 2.3213,
+              "local_end": 2.5693,
+              "global_start": 19.4228,
+              "global_end": 19.6708
+            },
+            {
+              "text": "पंप",
+              "local_start": 2.5693,
+              "local_end": 2.8173,
+              "global_start": 19.6708,
+              "global_end": 19.9188
+            },
+            {
+              "text": "नहीं",
+              "local_start": 2.8173,
+              "local_end": 3.0951,
+              "global_start": 19.9188,
+              "global_end": 20.1966
+            },
+            {
+              "text": "है",
+              "local_start": 3.0951,
+              "local_end": 3.2935,
+              "global_start": 20.1966,
+              "global_end": 20.395
+            }
+          ]
+        },
+        {
+          "text": "सिर्फ ग्रैविटी से ऊपर वाली",
+          "start": 20.6728,
+          "end": 22.2006,
+          "words": [
+            {
+              "text": "सिर्फ",
+              "local_start": 3.5713,
+              "local_end": 3.8788,
+              "global_start": 20.6728,
+              "global_end": 20.9803
+            },
+            {
+              "text": "ग्रैविटी",
+              "local_start": 3.8788,
+              "local_end": 4.2756,
+              "global_start": 20.9803,
+              "global_end": 21.3771
+            },
+            {
+              "text": "से",
+              "local_start": 4.2856,
+              "local_end": 4.4542,
+              "global_start": 21.3871,
+              "global_end": 21.5557
+            },
+            {
+              "text": "ऊपर",
+              "local_start": 4.484,
+              "local_end": 4.7717,
+              "global_start": 21.5855,
+              "global_end": 21.8732
+            },
+            {
+              "text": "वाली",
+              "local_start": 4.7816,
+              "local_end": 5.0891,
+              "global_start": 21.8831,
+              "global_end": 22.1906
+            }
+          ]
+        },
+        {
+          "text": "झील का पानी अंदर",
+          "start": 22.2006,
+          "end": 23.2323,
+          "words": [
+            {
+              "text": "झील",
+              "local_start": 5.0991,
+              "local_end": 5.3371,
+              "global_start": 22.2006,
+              "global_end": 22.4386
+            },
+            {
+              "text": "का",
+              "local_start": 5.3967,
+              "local_end": 5.4959,
+              "global_start": 22.4982,
+              "global_end": 22.5974
+            },
+            {
+              "text": "पानी",
+              "local_start": 5.5058,
+              "local_end": 5.7935,
+              "global_start": 22.6073,
+              "global_end": 22.895
+            },
+            {
+              "text": "अंदर",
+              "local_start": 5.8431,
+              "local_end": 6.1308,
+              "global_start": 22.9446,
+              "global_end": 23.2323
+            }
+          ]
+        },
+        {
+          "text": "भरता है",
+          "start": 23.2323,
+          "end": 23.9363,
+          "words": [
+            {
+              "text": "भरता",
+              "local_start": 6.1308,
+              "local_end": 6.4879,
+              "global_start": 23.2323,
+              "global_end": 23.5894
+            },
+            {
+              "text": "है",
+              "local_start": 6.4879,
+              "local_end": 6.7359,
+              "global_start": 23.5894,
+              "global_end": 23.8374
+            }
+          ]
+        },
+        {
+          "text": "जैसे-जैसे पानी बढ़ता है",
+          "start": 23.9363,
+          "end": 25.6019,
+          "words": [
+            {
+              "text": "जैसे-जैसे",
+              "local_start": 6.8348,
+              "local_end": 7.4697,
+              "global_start": 23.9363,
+              "global_end": 24.5712
+            },
+            {
+              "text": "पानी",
+              "local_start": 7.4191,
+              "local_end": 7.6969,
+              "global_start": 24.5206,
+              "global_end": 24.7984
+            },
+            {
+              "text": "बढ़ता",
+              "local_start": 7.7068,
+              "local_end": 8.0739,
+              "global_start": 24.8083,
+              "global_end": 25.1754
+            },
+            {
+              "text": "है",
+              "local_start": 8.0739,
+              "local_end": 8.2723,
+              "global_start": 25.1754,
+              "global_end": 25.3738
+            }
+          ]
+        },
+        {
+          "text": "यह भारी जहाज",
+          "start": 25.6019,
+          "end": 26.5146,
+          "words": [
+            {
+              "text": "यह",
+              "local_start": 8.5004,
+              "local_end": 8.6691,
+              "global_start": 25.6019,
+              "global_end": 25.7706
+            },
+            {
+              "text": "भारी",
+              "local_start": 8.6691,
+              "local_end": 9.0064,
+              "global_start": 25.7706,
+              "global_end": 26.1079
+            },
+            {
+              "text": "जहाज",
+              "local_start": 9.0064,
+              "local_end": 9.4032,
+              "global_start": 26.1079,
+              "global_end": 26.5047
+            }
+          ]
+        },
+        {
+          "text": "खुद-ब-खुद लिफ्ट की तरह",
+          "start": 26.5146,
+          "end": 27.715,
+          "words": [
+            {
+              "text": "खुद-ब-खुद",
+              "local_start": 9.4131,
+              "local_end": 9.9191,
+              "global_start": 26.5146,
+              "global_end": 27.0206
+            },
+            {
+              "text": "लिफ्ट",
+              "local_start": 9.929,
+              "local_end": 10.1969,
+              "global_start": 27.0305,
+              "global_end": 27.2984
+            },
+            {
+              "text": "की",
+              "local_start": 10.2266,
+              "local_end": 10.3259,
+              "global_start": 27.3281,
+              "global_end": 27.4274
+            },
+            {
+              "text": "तरह",
+              "local_start": 10.3358,
+              "local_end": 10.5838,
+              "global_start": 27.4373,
+              "global_end": 27.6853
+            }
+          ]
+        },
+        {
+          "text": "ऊपर उठ जाता है",
+          "start": 27.715,
+          "end": 28.8419,
+          "words": [
+            {
+              "text": "ऊपर",
+              "local_start": 10.6135,
+              "local_end": 10.8814,
+              "global_start": 27.715,
+              "global_end": 27.9829
+            },
+            {
+              "text": "उठ",
+              "local_start": 10.9508,
+              "local_end": 11.0599,
+              "global_start": 28.0523,
+              "global_end": 28.1614
+            },
+            {
+              "text": "जाता",
+              "local_start": 11.0897,
+              "local_end": 11.4072,
+              "global_start": 28.1912,
+              "global_end": 28.5087
+            },
+            {
+              "text": "है",
+              "local_start": 11.4072,
+              "local_end": 11.6552,
+              "global_start": 28.5087,
+              "global_end": 28.7567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene4",
+      "label": "अगला स्टेप",
+      "screen_title": "3 स्टेप = 85 फीट ऊपर",
+      "start": 28.8919,
+      "end": 40.7216,
+      "duration": 11.8297,
+      "words": [
+        {
+          "text": "जैसे",
+          "local_start": 0.08,
+          "local_end": 0.4173,
+          "global_start": 28.9719,
+          "global_end": 29.3092
+        },
+        {
+          "text": "ही",
+          "local_start": 0.3869,
+          "local_end": 0.506,
+          "global_start": 29.2788,
+          "global_end": 29.3979
+        },
+        {
+          "text": "पानी",
+          "local_start": 0.506,
+          "local_end": 0.7937,
+          "global_start": 29.3979,
+          "global_end": 29.6856
+        },
+        {
+          "text": "का",
+          "local_start": 0.7937,
+          "local_end": 0.9425,
+          "global_start": 29.6856,
+          "global_end": 29.8344
+        },
+        {
+          "text": "लेवल",
+          "local_start": 0.9425,
+          "local_end": 1.2401,
+          "global_start": 29.8344,
+          "global_end": 30.132
+        },
+        {
+          "text": "ऊपर",
+          "local_start": 1.3095,
+          "local_end": 1.5476,
+          "global_start": 30.2014,
+          "global_end": 30.4395
+        },
+        {
+          "text": "वाले",
+          "local_start": 1.5575,
+          "local_end": 1.8155,
+          "global_start": 30.4494,
+          "global_end": 30.7074
+        },
+        {
+          "text": "रास्ते",
+          "local_start": 1.8155,
+          "local_end": 2.1627,
+          "global_start": 30.7074,
+          "global_end": 31.0546
+        },
+        {
+          "text": "के",
+          "local_start": 2.1726,
+          "local_end": 2.3016,
+          "global_start": 31.0645,
+          "global_end": 31.1935
+        },
+        {
+          "text": "बराबर",
+          "local_start": 2.3016,
+          "local_end": 2.6587,
+          "global_start": 31.1935,
+          "global_end": 31.5506
+        },
+        {
+          "text": "होता",
+          "local_start": 2.6587,
+          "local_end": 2.9663,
+          "global_start": 31.5506,
+          "global_end": 31.8582
+        },
+        {
+          "text": "है",
+          "local_start": 2.9663,
+          "local_end": 3.1746,
+          "global_start": 31.8582,
+          "global_end": 32.0665
+        },
+        {
+          "text": "सामने",
+          "local_start": 3.4325,
+          "local_end": 3.7996,
+          "global_start": 32.3244,
+          "global_end": 32.6915
+        },
+        {
+          "text": "का",
+          "local_start": 3.7996,
+          "local_end": 3.9484,
+          "global_start": 32.6915,
+          "global_end": 32.8403
+        },
+        {
+          "text": "गेट",
+          "local_start": 3.9484,
+          "local_end": 4.1964,
+          "global_start": 32.8403,
+          "global_end": 33.0883
+        },
+        {
+          "text": "खुलता",
+          "local_start": 4.2163,
+          "local_end": 4.5734,
+          "global_start": 33.1082,
+          "global_end": 33.4653
+        },
+        {
+          "text": "है",
+          "local_start": 4.5734,
+          "local_end": 4.7817,
+          "global_start": 33.4653,
+          "global_end": 33.6736
+        },
+        {
+          "text": "और",
+          "local_start": 4.9603,
+          "local_end": 5.119,
+          "global_start": 33.8522,
+          "global_end": 34.0109
+        },
+        {
+          "text": "जहाज",
+          "local_start": 5.119,
+          "local_end": 5.496,
+          "global_start": 34.0109,
+          "global_end": 34.3879
+        },
+        {
+          "text": "आराम",
+          "local_start": 5.5556,
+          "local_end": 5.8929,
+          "global_start": 34.4475,
+          "global_end": 34.7848
+        },
+        {
+          "text": "से",
+          "local_start": 5.8929,
+          "local_end": 6.0516,
+          "global_start": 34.7848,
+          "global_end": 34.9435
+        },
+        {
+          "text": "आगे",
+          "local_start": 6.1111,
+          "local_end": 6.3492,
+          "global_start": 35.003,
+          "global_end": 35.2411
+        },
+        {
+          "text": "बढ़",
+          "local_start": 6.3492,
+          "local_end": 6.5179,
+          "global_start": 35.2411,
+          "global_end": 35.4098
+        },
+        {
+          "text": "जाता",
+          "local_start": 6.5278,
+          "local_end": 6.8452,
+          "global_start": 35.4197,
+          "global_end": 35.7371
+        },
+        {
+          "text": "है",
+          "local_start": 6.8452,
+          "local_end": 7.0932,
+          "global_start": 35.7371,
+          "global_end": 35.9851
+        },
+        {
+          "text": "यही",
+          "local_start": 7.2029,
+          "local_end": 7.4707,
+          "global_start": 36.0948,
+          "global_end": 36.3626
+        },
+        {
+          "text": "प्रोसेस",
+          "local_start": 7.4275,
+          "local_end": 7.8342,
+          "global_start": 36.3194,
+          "global_end": 36.7261
+        },
+        {
+          "text": "तीन",
+          "local_start": 7.8342,
+          "local_end": 8.0921,
+          "global_start": 36.7261,
+          "global_end": 36.984
+        },
+        {
+          "text": "बार",
+          "local_start": 8.0921,
+          "local_end": 8.3302,
+          "global_start": 36.984,
+          "global_end": 37.2221
+        },
+        {
+          "text": "दोहराकर",
+          "local_start": 8.3303,
+          "local_end": 8.8957,
+          "global_start": 37.2222,
+          "global_end": 37.7876
+        },
+        {
+          "text": "जहाज",
+          "local_start": 9.0247,
+          "local_end": 9.4414,
+          "global_start": 37.9166,
+          "global_end": 38.3332
+        },
+        {
+          "text": "को",
+          "local_start": 9.4414,
+          "local_end": 9.5604,
+          "global_start": 38.3332,
+          "global_end": 38.4523
+        },
+        {
+          "text": "85",
+          "local_start": 9.5604,
+          "local_end": 9.9969,
+          "global_start": 38.4523,
+          "global_end": 38.8888
+        },
+        {
+          "text": "फीट",
+          "local_start": 9.9969,
+          "local_end": 10.2449,
+          "global_start": 38.8888,
+          "global_end": 39.1368
+        },
+        {
+          "text": "ऊपर",
+          "local_start": 10.2648,
+          "local_end": 10.5525,
+          "global_start": 39.1567,
+          "global_end": 39.4444
+        },
+        {
+          "text": "पहुँचा",
+          "local_start": 10.5525,
+          "local_end": 10.8898,
+          "global_start": 39.4444,
+          "global_end": 39.7817
+        },
+        {
+          "text": "दिया",
+          "local_start": 10.9096,
+          "local_end": 11.1279,
+          "global_start": 39.8015,
+          "global_end": 40.0197
+        },
+        {
+          "text": "जाता",
+          "local_start": 11.1279,
+          "local_end": 11.4156,
+          "global_start": 40.0198,
+          "global_end": 40.3075
+        },
+        {
+          "text": "है",
+          "local_start": 11.4156,
+          "local_end": 11.6735,
+          "global_start": 40.3075,
+          "global_end": 40.5654
+        }
+      ],
+      "captions": [
+        {
+          "text": "जैसे ही पानी का लेवल",
+          "start": 28.9719,
+          "end": 30.2014,
+          "words": [
+            {
+              "text": "जैसे",
+              "local_start": 0.08,
+              "local_end": 0.4173,
+              "global_start": 28.9719,
+              "global_end": 29.3092
+            },
+            {
+              "text": "ही",
+              "local_start": 0.3869,
+              "local_end": 0.506,
+              "global_start": 29.2788,
+              "global_end": 29.3979
+            },
+            {
+              "text": "पानी",
+              "local_start": 0.506,
+              "local_end": 0.7937,
+              "global_start": 29.3979,
+              "global_end": 29.6856
+            },
+            {
+              "text": "का",
+              "local_start": 0.7937,
+              "local_end": 0.9425,
+              "global_start": 29.6856,
+              "global_end": 29.8344
+            },
+            {
+              "text": "लेवल",
+              "local_start": 0.9425,
+              "local_end": 1.2401,
+              "global_start": 29.8344,
+              "global_end": 30.132
+            }
+          ]
+        },
+        {
+          "text": "ऊपर वाले रास्ते के",
+          "start": 30.2014,
+          "end": 31.1935,
+          "words": [
+            {
+              "text": "ऊपर",
+              "local_start": 1.3095,
+              "local_end": 1.5476,
+              "global_start": 30.2014,
+              "global_end": 30.4395
+            },
+            {
+              "text": "वाले",
+              "local_start": 1.5575,
+              "local_end": 1.8155,
+              "global_start": 30.4494,
+              "global_end": 30.7074
+            },
+            {
+              "text": "रास्ते",
+              "local_start": 1.8155,
+              "local_end": 2.1627,
+              "global_start": 30.7074,
+              "global_end": 31.0546
+            },
+            {
+              "text": "के",
+              "local_start": 2.1726,
+              "local_end": 2.3016,
+              "global_start": 31.0645,
+              "global_end": 31.1935
+            }
+          ]
+        },
+        {
+          "text": "बराबर होता है",
+          "start": 31.1935,
+          "end": 32.3244,
+          "words": [
+            {
+              "text": "बराबर",
+              "local_start": 2.3016,
+              "local_end": 2.6587,
+              "global_start": 31.1935,
+              "global_end": 31.5506
+            },
+            {
+              "text": "होता",
+              "local_start": 2.6587,
+              "local_end": 2.9663,
+              "global_start": 31.5506,
+              "global_end": 31.8582
+            },
+            {
+              "text": "है",
+              "local_start": 2.9663,
+              "local_end": 3.1746,
+              "global_start": 31.8582,
+              "global_end": 32.0665
+            }
+          ]
+        },
+        {
+          "text": "सामने का गेट खुलता है",
+          "start": 32.3244,
+          "end": 33.8522,
+          "words": [
+            {
+              "text": "सामने",
+              "local_start": 3.4325,
+              "local_end": 3.7996,
+              "global_start": 32.3244,
+              "global_end": 32.6915
+            },
+            {
+              "text": "का",
+              "local_start": 3.7996,
+              "local_end": 3.9484,
+              "global_start": 32.6915,
+              "global_end": 32.8403
+            },
+            {
+              "text": "गेट",
+              "local_start": 3.9484,
+              "local_end": 4.1964,
+              "global_start": 32.8403,
+              "global_end": 33.0883
+            },
+            {
+              "text": "खुलता",
+              "local_start": 4.2163,
+              "local_end": 4.5734,
+              "global_start": 33.1082,
+              "global_end": 33.4653
+            },
+            {
+              "text": "है",
+              "local_start": 4.5734,
+              "local_end": 4.7817,
+              "global_start": 33.4653,
+              "global_end": 33.6736
+            }
+          ]
+        },
+        {
+          "text": "और जहाज आराम से आगे",
+          "start": 33.8522,
+          "end": 35.2411,
+          "words": [
+            {
+              "text": "और",
+              "local_start": 4.9603,
+              "local_end": 5.119,
+              "global_start": 33.8522,
+              "global_end": 34.0109
+            },
+            {
+              "text": "जहाज",
+              "local_start": 5.119,
+              "local_end": 5.496,
+              "global_start": 34.0109,
+              "global_end": 34.3879
+            },
+            {
+              "text": "आराम",
+              "local_start": 5.5556,
+              "local_end": 5.8929,
+              "global_start": 34.4475,
+              "global_end": 34.7848
+            },
+            {
+              "text": "से",
+              "local_start": 5.8929,
+              "local_end": 6.0516,
+              "global_start": 34.7848,
+              "global_end": 34.9435
+            },
+            {
+              "text": "आगे",
+              "local_start": 6.1111,
+              "local_end": 6.3492,
+              "global_start": 35.003,
+              "global_end": 35.2411
+            }
+          ]
+        },
+        {
+          "text": "बढ़ जाता है",
+          "start": 35.2411,
+          "end": 36.0948,
+          "words": [
+            {
+              "text": "बढ़",
+              "local_start": 6.3492,
+              "local_end": 6.5179,
+              "global_start": 35.2411,
+              "global_end": 35.4098
+            },
+            {
+              "text": "जाता",
+              "local_start": 6.5278,
+              "local_end": 6.8452,
+              "global_start": 35.4197,
+              "global_end": 35.7371
+            },
+            {
+              "text": "है",
+              "local_start": 6.8452,
+              "local_end": 7.0932,
+              "global_start": 35.7371,
+              "global_end": 35.9851
+            }
+          ]
+        },
+        {
+          "text": "यही प्रोसेस तीन बार दोहराकर",
+          "start": 36.0948,
+          "end": 37.9166,
+          "words": [
+            {
+              "text": "यही",
+              "local_start": 7.2029,
+              "local_end": 7.4707,
+              "global_start": 36.0948,
+              "global_end": 36.3626
+            },
+            {
+              "text": "प्रोसेस",
+              "local_start": 7.4275,
+              "local_end": 7.8342,
+              "global_start": 36.3194,
+              "global_end": 36.7261
+            },
+            {
+              "text": "तीन",
+              "local_start": 7.8342,
+              "local_end": 8.0921,
+              "global_start": 36.7261,
+              "global_end": 36.984
+            },
+            {
+              "text": "बार",
+              "local_start": 8.0921,
+              "local_end": 8.3302,
+              "global_start": 36.984,
+              "global_end": 37.2221
+            },
+            {
+              "text": "दोहराकर",
+              "local_start": 8.3303,
+              "local_end": 8.8957,
+              "global_start": 37.2222,
+              "global_end": 37.7876
+            }
+          ]
+        },
+        {
+          "text": "जहाज को 85 फीट",
+          "start": 37.9166,
+          "end": 39.1567,
+          "words": [
+            {
+              "text": "जहाज",
+              "local_start": 9.0247,
+              "local_end": 9.4414,
+              "global_start": 37.9166,
+              "global_end": 38.3332
+            },
+            {
+              "text": "को",
+              "local_start": 9.4414,
+              "local_end": 9.5604,
+              "global_start": 38.3332,
+              "global_end": 38.4523
+            },
+            {
+              "text": "85",
+              "local_start": 9.5604,
+              "local_end": 9.9969,
+              "global_start": 38.4523,
+              "global_end": 38.8888
+            },
+            {
+              "text": "फीट",
+              "local_start": 9.9969,
+              "local_end": 10.2449,
+              "global_start": 38.8888,
+              "global_end": 39.1368
+            }
+          ]
+        },
+        {
+          "text": "ऊपर पहुँचा दिया जाता है",
+          "start": 39.1567,
+          "end": 40.671600000000005,
+          "words": [
+            {
+              "text": "ऊपर",
+              "local_start": 10.2648,
+              "local_end": 10.5525,
+              "global_start": 39.1567,
+              "global_end": 39.4444
+            },
+            {
+              "text": "पहुँचा",
+              "local_start": 10.5525,
+              "local_end": 10.8898,
+              "global_start": 39.4444,
+              "global_end": 39.7817
+            },
+            {
+              "text": "दिया",
+              "local_start": 10.9096,
+              "local_end": 11.1279,
+              "global_start": 39.8015,
+              "global_end": 40.0197
+            },
+            {
+              "text": "जाता",
+              "local_start": 11.1279,
+              "local_end": 11.4156,
+              "global_start": 40.0198,
+              "global_end": 40.3075
+            },
+            {
+              "text": "है",
+              "local_start": 11.4156,
+              "local_end": 11.6735,
+              "global_start": 40.3075,
+              "global_end": 40.5654
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene5",
+      "label": "शेयर करने लायक फैक्ट",
+      "screen_title": "पनामा नहर • 100+ साल",
+      "start": 40.7216,
+      "end": 49.2894,
+      "duration": 8.5678,
+      "words": [
+        {
+          "text": "यही",
+          "local_start": 0.08,
+          "local_end": 0.328,
+          "global_start": 40.8016,
+          "global_end": 41.0496
+        },
+        {
+          "text": "है",
+          "local_start": 0.3025,
+          "local_end": 0.4811,
+          "global_start": 41.0241,
+          "global_end": 41.2027
+        },
+        {
+          "text": "दुनिया",
+          "local_start": 0.4811,
+          "local_end": 0.7985,
+          "global_start": 41.2027,
+          "global_end": 41.5201
+        },
+        {
+          "text": "की",
+          "local_start": 0.7985,
+          "local_end": 0.9374,
+          "global_start": 41.5201,
+          "global_end": 41.659
+        },
+        {
+          "text": "मशहूर",
+          "local_start": 0.9473,
+          "local_end": 1.3144,
+          "global_start": 41.6689,
+          "global_end": 42.036
+        },
+        {
+          "text": "पनामा",
+          "local_start": 1.3243,
+          "local_end": 1.7112,
+          "global_start": 42.0459,
+          "global_end": 42.4328
+        },
+        {
+          "text": "नहर",
+          "local_start": 1.7112,
+          "local_end": 2.0386,
+          "global_start": 42.4328,
+          "global_end": 42.7602
+        },
+        {
+          "text": "जो",
+          "local_start": 2.237,
+          "local_end": 2.4255,
+          "global_start": 42.9586,
+          "global_end": 43.1471
+        },
+        {
+          "text": "पिछले",
+          "local_start": 2.4255,
+          "local_end": 2.8025,
+          "global_start": 43.1471,
+          "global_end": 43.5241
+        },
+        {
+          "text": "100",
+          "local_start": 2.8719,
+          "local_end": 3.2787,
+          "global_start": 43.5935,
+          "global_end": 44.0003
+        },
+        {
+          "text": "साल",
+          "local_start": 3.2787,
+          "local_end": 3.5763,
+          "global_start": 44.0003,
+          "global_end": 44.2979
+        },
+        {
+          "text": "से",
+          "local_start": 3.5763,
+          "local_end": 3.7151,
+          "global_start": 44.2979,
+          "global_end": 44.4367
+        },
+        {
+          "text": "बिना",
+          "local_start": 3.7152,
+          "local_end": 3.9831,
+          "global_start": 44.4368,
+          "global_end": 44.7047
+        },
+        {
+          "text": "एक",
+          "local_start": 4.0624,
+          "local_end": 4.2608,
+          "global_start": 44.784,
+          "global_end": 44.9824
+        },
+        {
+          "text": "भी",
+          "local_start": 4.2608,
+          "local_end": 4.4295,
+          "global_start": 44.9824,
+          "global_end": 45.1511
+        },
+        {
+          "text": "क्रेन",
+          "local_start": 4.4295,
+          "local_end": 4.7073,
+          "global_start": 45.1511,
+          "global_end": 45.4289
+        },
+        {
+          "text": "के",
+          "local_start": 4.7469,
+          "local_end": 4.9454,
+          "global_start": 45.4685,
+          "global_end": 45.667
+        },
+        {
+          "text": "सिर्फ",
+          "local_start": 5.0743,
+          "local_end": 5.3819,
+          "global_start": 45.7959,
+          "global_end": 46.1035
+        },
+        {
+          "text": "पानी",
+          "local_start": 5.3819,
+          "local_end": 5.6993,
+          "global_start": 46.1035,
+          "global_end": 46.4209
+        },
+        {
+          "text": "और",
+          "local_start": 5.7489,
+          "local_end": 5.9275,
+          "global_start": 46.4705,
+          "global_end": 46.6491
+        },
+        {
+          "text": "ग्रैविटी",
+          "local_start": 5.9275,
+          "local_end": 6.3541,
+          "global_start": 46.6491,
+          "global_end": 47.0757
+        },
+        {
+          "text": "से",
+          "local_start": 6.3739,
+          "local_end": 6.5227,
+          "global_start": 47.0955,
+          "global_end": 47.2443
+        },
+        {
+          "text": "बड़े-बड़े",
+          "local_start": 6.5227,
+          "local_end": 6.9196,
+          "global_start": 47.2443,
+          "global_end": 47.6412
+        },
+        {
+          "text": "जहाजों",
+          "local_start": 6.9196,
+          "local_end": 7.3164,
+          "global_start": 47.6412,
+          "global_end": 48.038
+        },
+        {
+          "text": "को",
+          "local_start": 7.3362,
+          "local_end": 7.4553,
+          "global_start": 48.0578,
+          "global_end": 48.1769
+        },
+        {
+          "text": "पार",
+          "local_start": 7.4553,
+          "local_end": 7.6735,
+          "global_start": 48.1769,
+          "global_end": 48.3951
+        },
+        {
+          "text": "करा",
+          "local_start": 7.6735,
+          "local_end": 7.9215,
+          "global_start": 48.3951,
+          "global_end": 48.6431
+        },
+        {
+          "text": "रही",
+          "local_start": 7.9215,
+          "local_end": 8.1695,
+          "global_start": 48.6431,
+          "global_end": 48.8911
+        },
+        {
+          "text": "है",
+          "local_start": 8.1696,
+          "local_end": 8.4176,
+          "global_start": 48.8912,
+          "global_end": 49.1392
+        }
+      ],
+      "captions": [
+        {
+          "text": "यही है दुनिया की मशहूर",
+          "start": 40.8016,
+          "end": 42.0459,
+          "words": [
+            {
+              "text": "यही",
+              "local_start": 0.08,
+              "local_end": 0.328,
+              "global_start": 40.8016,
+              "global_end": 41.0496
+            },
+            {
+              "text": "है",
+              "local_start": 0.3025,
+              "local_end": 0.4811,
+              "global_start": 41.0241,
+              "global_end": 41.2027
+            },
+            {
+              "text": "दुनिया",
+              "local_start": 0.4811,
+              "local_end": 0.7985,
+              "global_start": 41.2027,
+              "global_end": 41.5201
+            },
+            {
+              "text": "की",
+              "local_start": 0.7985,
+              "local_end": 0.9374,
+              "global_start": 41.5201,
+              "global_end": 41.659
+            },
+            {
+              "text": "मशहूर",
+              "local_start": 0.9473,
+              "local_end": 1.3144,
+              "global_start": 41.6689,
+              "global_end": 42.036
+            }
+          ]
+        },
+        {
+          "text": "पनामा नहर",
+          "start": 42.0459,
+          "end": 42.9586,
+          "words": [
+            {
+              "text": "पनामा",
+              "local_start": 1.3243,
+              "local_end": 1.7112,
+              "global_start": 42.0459,
+              "global_end": 42.4328
+            },
+            {
+              "text": "नहर",
+              "local_start": 1.7112,
+              "local_end": 2.0386,
+              "global_start": 42.4328,
+              "global_end": 42.7602
+            }
+          ]
+        },
+        {
+          "text": "जो पिछले 100 साल से",
+          "start": 42.9586,
+          "end": 44.4368,
+          "words": [
+            {
+              "text": "जो",
+              "local_start": 2.237,
+              "local_end": 2.4255,
+              "global_start": 42.9586,
+              "global_end": 43.1471
+            },
+            {
+              "text": "पिछले",
+              "local_start": 2.4255,
+              "local_end": 2.8025,
+              "global_start": 43.1471,
+              "global_end": 43.5241
+            },
+            {
+              "text": "100",
+              "local_start": 2.8719,
+              "local_end": 3.2787,
+              "global_start": 43.5935,
+              "global_end": 44.0003
+            },
+            {
+              "text": "साल",
+              "local_start": 3.2787,
+              "local_end": 3.5763,
+              "global_start": 44.0003,
+              "global_end": 44.2979
+            },
+            {
+              "text": "से",
+              "local_start": 3.5763,
+              "local_end": 3.7151,
+              "global_start": 44.2979,
+              "global_end": 44.4367
+            }
+          ]
+        },
+        {
+          "text": "बिना एक भी क्रेन के",
+          "start": 44.4368,
+          "end": 45.7959,
+          "words": [
+            {
+              "text": "बिना",
+              "local_start": 3.7152,
+              "local_end": 3.9831,
+              "global_start": 44.4368,
+              "global_end": 44.7047
+            },
+            {
+              "text": "एक",
+              "local_start": 4.0624,
+              "local_end": 4.2608,
+              "global_start": 44.784,
+              "global_end": 44.9824
+            },
+            {
+              "text": "भी",
+              "local_start": 4.2608,
+              "local_end": 4.4295,
+              "global_start": 44.9824,
+              "global_end": 45.1511
+            },
+            {
+              "text": "क्रेन",
+              "local_start": 4.4295,
+              "local_end": 4.7073,
+              "global_start": 45.1511,
+              "global_end": 45.4289
+            },
+            {
+              "text": "के",
+              "local_start": 4.7469,
+              "local_end": 4.9454,
+              "global_start": 45.4685,
+              "global_end": 45.667
+            }
+          ]
+        },
+        {
+          "text": "सिर्फ पानी और ग्रैविटी से",
+          "start": 45.7959,
+          "end": 47.2443,
+          "words": [
+            {
+              "text": "सिर्फ",
+              "local_start": 5.0743,
+              "local_end": 5.3819,
+              "global_start": 45.7959,
+              "global_end": 46.1035
+            },
+            {
+              "text": "पानी",
+              "local_start": 5.3819,
+              "local_end": 5.6993,
+              "global_start": 46.1035,
+              "global_end": 46.4209
+            },
+            {
+              "text": "और",
+              "local_start": 5.7489,
+              "local_end": 5.9275,
+              "global_start": 46.4705,
+              "global_end": 46.6491
+            },
+            {
+              "text": "ग्रैविटी",
+              "local_start": 5.9275,
+              "local_end": 6.3541,
+              "global_start": 46.6491,
+              "global_end": 47.0757
+            },
+            {
+              "text": "से",
+              "local_start": 6.3739,
+              "local_end": 6.5227,
+              "global_start": 47.0955,
+              "global_end": 47.2443
+            }
+          ]
+        },
+        {
+          "text": "बड़े-बड़े जहाजों को पार",
+          "start": 47.2443,
+          "end": 48.3951,
+          "words": [
+            {
+              "text": "बड़े-बड़े",
+              "local_start": 6.5227,
+              "local_end": 6.9196,
+              "global_start": 47.2443,
+              "global_end": 47.6412
+            },
+            {
+              "text": "जहाजों",
+              "local_start": 6.9196,
+              "local_end": 7.3164,
+              "global_start": 47.6412,
+              "global_end": 48.038
+            },
+            {
+              "text": "को",
+              "local_start": 7.3362,
+              "local_end": 7.4553,
+              "global_start": 48.0578,
+              "global_end": 48.1769
+            },
+            {
+              "text": "पार",
+              "local_start": 7.4553,
+              "local_end": 7.6735,
+              "global_start": 48.1769,
+              "global_end": 48.3951
+            }
+          ]
+        },
+        {
+          "text": "करा रही है",
+          "start": 48.3951,
+          "end": 49.2394,
+          "words": [
+            {
+              "text": "करा",
+              "local_start": 7.6735,
+              "local_end": 7.9215,
+              "global_start": 48.3951,
+              "global_end": 48.6431
+            },
+            {
+              "text": "रही",
+              "local_start": 7.9215,
+              "local_end": 8.1695,
+              "global_start": 48.6431,
+              "global_end": 48.8911
+            },
+            {
+              "text": "है",
+              "local_start": 8.1696,
+              "local_end": 8.4176,
+              "global_start": 48.8912,
+              "global_end": 49.1392
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene6",
+      "label": "एंगेजमेंट CTA",
+      "screen_title": "अगला वीडियो किस मशीन पर? 👇",
+      "start": 49.2894,
+      "end": 56.1865,
+      "duration": 6.8972,
+      "words": [
+        {
+          "text": "अगर",
+          "local_start": 0.08,
+          "local_end": 0.3181,
+          "global_start": 49.3694,
+          "global_end": 49.6074
+        },
+        {
+          "text": "यह",
+          "local_start": 0.2722,
+          "local_end": 0.4408,
+          "global_start": 49.5615,
+          "global_end": 49.7302
+        },
+        {
+          "text": "आइडिया",
+          "local_start": 0.4408,
+          "local_end": 0.8277,
+          "global_start": 49.7302,
+          "global_end": 50.1171
+        },
+        {
+          "text": "कमाल",
+          "local_start": 0.8277,
+          "local_end": 1.1452,
+          "global_start": 50.1171,
+          "global_end": 50.4345
+        },
+        {
+          "text": "का",
+          "local_start": 1.1749,
+          "local_end": 1.2642,
+          "global_start": 50.4643,
+          "global_end": 50.5536
+        },
+        {
+          "text": "लगा",
+          "local_start": 1.2642,
+          "local_end": 1.5519,
+          "global_start": 50.5536,
+          "global_end": 50.8413
+        },
+        {
+          "text": "तो",
+          "local_start": 1.6908,
+          "local_end": 1.8496,
+          "global_start": 50.9802,
+          "global_end": 51.1389
+        },
+        {
+          "text": "वीडियो",
+          "local_start": 1.8496,
+          "local_end": 2.167,
+          "global_start": 51.1389,
+          "global_end": 51.4564
+        },
+        {
+          "text": "को",
+          "local_start": 2.167,
+          "local_end": 2.3257,
+          "global_start": 51.4564,
+          "global_end": 51.6151
+        },
+        {
+          "text": "लाइक",
+          "local_start": 2.3257,
+          "local_end": 2.5936,
+          "global_start": 51.6151,
+          "global_end": 51.883
+        },
+        {
+          "text": "करें",
+          "local_start": 2.5936,
+          "local_end": 2.9706,
+          "global_start": 51.883,
+          "global_end": 52.26
+        },
+        {
+          "text": "और",
+          "local_start": 3.0103,
+          "local_end": 3.169,
+          "global_start": 52.2996,
+          "global_end": 52.4584
+        },
+        {
+          "text": "कमेंट",
+          "local_start": 3.1988,
+          "local_end": 3.4964,
+          "global_start": 52.4881,
+          "global_end": 52.7858
+        },
+        {
+          "text": "में",
+          "local_start": 3.4964,
+          "local_end": 3.6353,
+          "global_start": 52.7858,
+          "global_end": 52.9246
+        },
+        {
+          "text": "बताएं",
+          "local_start": 3.6353,
+          "local_end": 4.042,
+          "global_start": 52.9246,
+          "global_end": 53.3314
+        },
+        {
+          "text": "अगला",
+          "local_start": 4.1214,
+          "local_end": 4.4091,
+          "global_start": 53.4108,
+          "global_end": 53.6985
+        },
+        {
+          "text": "3D",
+          "local_start": 4.4289,
+          "local_end": 4.6769,
+          "global_start": 53.7183,
+          "global_end": 53.9663
+        },
+        {
+          "text": "वीडियो",
+          "local_start": 4.6968,
+          "local_end": 4.9944,
+          "global_start": 53.9861,
+          "global_end": 54.2837
+        },
+        {
+          "text": "किस",
+          "local_start": 4.9944,
+          "local_end": 5.2126,
+          "global_start": 54.2837,
+          "global_end": 54.502
+        },
+        {
+          "text": "मशीन",
+          "local_start": 5.2226,
+          "local_end": 5.5103,
+          "global_start": 54.5119,
+          "global_end": 54.7996
+        },
+        {
+          "text": "पर",
+          "local_start": 5.5202,
+          "local_end": 5.6889,
+          "global_start": 54.8095,
+          "global_end": 54.9782
+        },
+        {
+          "text": "देखना",
+          "local_start": 5.6889,
+          "local_end": 6.046,
+          "global_start": 54.9782,
+          "global_end": 55.3353
+        },
+        {
+          "text": "चाहेंगे",
+          "local_start": 6.0658,
+          "local_end": 6.5221,
+          "global_start": 55.3552,
+          "global_end": 55.8115
+        }
+      ],
+      "captions": [
+        {
+          "text": "अगर यह आइडिया कमाल का लगा",
+          "start": 49.3694,
+          "end": 50.9802,
+          "words": [
+            {
+              "text": "अगर",
+              "local_start": 0.08,
+              "local_end": 0.3181,
+              "global_start": 49.3694,
+              "global_end": 49.6074
+            },
+            {
+              "text": "यह",
+              "local_start": 0.2722,
+              "local_end": 0.4408,
+              "global_start": 49.5615,
+              "global_end": 49.7302
+            },
+            {
+              "text": "आइडिया",
+              "local_start": 0.4408,
+              "local_end": 0.8277,
+              "global_start": 49.7302,
+              "global_end": 50.1171
+            },
+            {
+              "text": "कमाल",
+              "local_start": 0.8277,
+              "local_end": 1.1452,
+              "global_start": 50.1171,
+              "global_end": 50.4345
+            },
+            {
+              "text": "का",
+              "local_start": 1.1749,
+              "local_end": 1.2642,
+              "global_start": 50.4643,
+              "global_end": 50.5536
+            },
+            {
+              "text": "लगा",
+              "local_start": 1.2642,
+              "local_end": 1.5519,
+              "global_start": 50.5536,
+              "global_end": 50.8413
+            }
+          ]
+        },
+        {
+          "text": "तो वीडियो को लाइक करें",
+          "start": 50.9802,
+          "end": 52.2996,
+          "words": [
+            {
+              "text": "तो",
+              "local_start": 1.6908,
+              "local_end": 1.8496,
+              "global_start": 50.9802,
+              "global_end": 51.1389
+            },
+            {
+              "text": "वीडियो",
+              "local_start": 1.8496,
+              "local_end": 2.167,
+              "global_start": 51.1389,
+              "global_end": 51.4564
+            },
+            {
+              "text": "को",
+              "local_start": 2.167,
+              "local_end": 2.3257,
+              "global_start": 51.4564,
+              "global_end": 51.6151
+            },
+            {
+              "text": "लाइक",
+              "local_start": 2.3257,
+              "local_end": 2.5936,
+              "global_start": 51.6151,
+              "global_end": 51.883
+            },
+            {
+              "text": "करें",
+              "local_start": 2.5936,
+              "local_end": 2.9706,
+              "global_start": 51.883,
+              "global_end": 52.26
+            }
+          ]
+        },
+        {
+          "text": "और कमेंट में बताएं",
+          "start": 52.2996,
+          "end": 53.4108,
+          "words": [
+            {
+              "text": "और",
+              "local_start": 3.0103,
+              "local_end": 3.169,
+              "global_start": 52.2996,
+              "global_end": 52.4584
+            },
+            {
+              "text": "कमेंट",
+              "local_start": 3.1988,
+              "local_end": 3.4964,
+              "global_start": 52.4881,
+              "global_end": 52.7858
+            },
+            {
+              "text": "में",
+              "local_start": 3.4964,
+              "local_end": 3.6353,
+              "global_start": 52.7858,
+              "global_end": 52.9246
+            },
+            {
+              "text": "बताएं",
+              "local_start": 3.6353,
+              "local_end": 4.042,
+              "global_start": 52.9246,
+              "global_end": 53.3314
+            }
+          ]
+        },
+        {
+          "text": "अगला 3D वीडियो",
+          "start": 53.4108,
+          "end": 54.2837,
+          "words": [
+            {
+              "text": "अगला",
+              "local_start": 4.1214,
+              "local_end": 4.4091,
+              "global_start": 53.4108,
+              "global_end": 53.6985
+            },
+            {
+              "text": "3D",
+              "local_start": 4.4289,
+              "local_end": 4.6769,
+              "global_start": 53.7183,
+              "global_end": 53.9663
+            },
+            {
+              "text": "वीडियो",
+              "local_start": 4.6968,
+              "local_end": 4.9944,
+              "global_start": 53.9861,
+              "global_end": 54.2837
+            }
+          ]
+        },
+        {
+          "text": "किस मशीन पर देखना चाहेंगे",
+          "start": 54.2837,
+          "end": 55.9715,
+          "words": [
+            {
+              "text": "किस",
+              "local_start": 4.9944,
+              "local_end": 5.2126,
+              "global_start": 54.2837,
+              "global_end": 54.502
+            },
+            {
+              "text": "मशीन",
+              "local_start": 5.2226,
+              "local_end": 5.5103,
+              "global_start": 54.5119,
+              "global_end": 54.7996
+            },
+            {
+              "text": "पर",
+              "local_start": 5.5202,
+              "local_end": 5.6889,
+              "global_start": 54.8095,
+              "global_end": 54.9782
+            },
+            {
+              "text": "देखना",
+              "local_start": 5.6889,
+              "local_end": 6.046,
+              "global_start": 54.9782,
+              "global_end": 55.3353
+            },
+            {
+              "text": "चाहेंगे",
+              "local_start": 6.0658,
+              "local_end": 6.5221,
+              "global_start": 55.3552,
+              "global_end": 55.8115
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
